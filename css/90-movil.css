@@ -9,16 +9,20 @@
   /* General: cabecera y páginas una debajo de otra */
   :root { --u: 1vw; --hud-h: 60px; --pad: 22px; }
   .hud-bottom { display: none; }
-  .hud-top { gap: 12px; }
+  .hud-top { gap: 12px; background: rgba(10,10,10,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .on-red .hud-top { background: rgba(195,1,2,.88); }
   .brand-word { font-size: 12px; letter-spacing: .2em; }
   .hud-top .btn { padding: .7em 1em; font-size: 11px; }
   .hud-contact { display: inline-flex; } /* en móvil no hay cuerda: se queda el botón */
 
   .viewport { height: auto; overflow: visible; }
   .track { display: block; transform: none !important; }
-  .panel { width: auto; height: auto; min-height: 100svh; overflow: hidden;
-    display: flex !important; flex-direction: column; justify-content: center; align-items: stretch !important; gap: 36px;
-    padding: calc(var(--hud-h) + 40px) var(--pad) 56px !important; }
+  /* cada sección mide lo que su contenido (sin huecos); solo la portada ocupa la pantalla entera */
+  .panel { width: auto; height: auto; min-height: 0; overflow: hidden;
+    display: flex !important; flex-direction: column; justify-content: flex-start; align-items: stretch !important; gap: 28px;
+    padding: 56px var(--pad) 56px !important; }
+  .panel.hero { min-height: 100svh; justify-content: center; padding-top: calc(var(--hud-h) + 40px) !important; }
+  .panel:not(.hero) { border-top: 1px solid var(--line); }
   .panel h2, .ing-intro h2, .serv-head h2, .seguridad h2 { font-size: clamp(28px, 8.4vw, 64px); font-stretch: 112%; }
 
   /* Inicio */
@@ -84,6 +88,7 @@
   /* Contacto */
   .ct-lead { flex-direction: column; gap: 8px; }
   .ct-lead h2 { font-size: 9vw; }
+  .ct-lead p { font-size: 15px; }
   .ct-row { flex-wrap: wrap; gap: 10px; }
   .ct-giant { font-size: 5.4vw; }
   .ct-tel { font-size: 8.4vw; }
@@ -91,6 +96,10 @@
   .ct-foot { flex-wrap: wrap; }
   .ct-foot .legal { margin: 12px 0 0; width: 100%; }
   .ct-foot .legal-links { width: 100%; }
+
+  /* textos pequeños: en el móvil nunca por debajo de 11px, que se lean sin hacer zoom */
+  .eyebrow, .hero li span, .years-label, .classified, .tag, .bp-tag, .gauge .mono, dt.mono,
+  .strip-n, .step-n, .mat p.mono, .cr-role, .c-label, .ct-foot, .ct-foot span, .ct-foot a { font-size: 11px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

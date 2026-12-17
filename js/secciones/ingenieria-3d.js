@@ -52,6 +52,11 @@
   controls.autoRotateSpeed = 0.55;
   controls.minPolarAngle = Math.PI * 0.26;
   controls.maxPolarAngle = Math.PI * 0.47;
+  // En pantallas táctiles el dedo es para hacer scroll: la máquina solo gira sola
+  if (matchMedia('(pointer: coarse)').matches) {
+    controls.enableRotate = false;
+    renderer.domElement.style.touchAction = 'pan-y';
+  }
 
   // Luz de plató: cenital blanca + contraluces rojos
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 6, 3); scene.add(key);

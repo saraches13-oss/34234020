@@ -10,6 +10,7 @@
    la palabra se queda en blanco normal.
    ========================================================= */
 (() => {
+const TOUCH = matchMedia('(pointer: coarse)').matches;   // móvil o tablet
 /* inkWord(elemento, colorBase, colorTinta): la misma tinta para cualquier palabra.
    BUNGY: blanca con tinta roja. Con data-ink="#base,#tinta" en otro elemento se reutiliza. */
 function inkWord(big, BASE, INK) {
@@ -261,7 +262,7 @@ function inkWord(big, BASE, INK) {
       at: k => { const [x, y] = path(k); return [x0 + (flip ? span - x : x), y]; } };
   }
   function idle(t) {
-    if (reduced) return;
+    if (reduced || TOUCH) return;
     if (!nextSweep) nextSweep = t + 1200;
     if (!auto && t > nextSweep && t - userAt > 1200) newSweep(t);
     if (auto) {
@@ -316,7 +317,9 @@ function inkWord(big, BASE, INK) {
     });
   }
 
-  /* ---------------- bucle: solo cuando se ve ---------------- */
+  /* ---------------- bucle: solo cuando se ve ----------------
+     En móvil/tablet (pantalla táctil) no hay barridos automáticos y el bucle
+     se para a los 2,5 s sin tocar: el mármol se queda quieto y el scroll va fluido. */
   let visible = false, raf = 0, lastT = 0;
   function frame(t) {
     raf = 0;
@@ -327,6 +330,7 @@ function inkWord(big, BASE, INK) {
     applyDrops(t);
     step(dt);
     paint();
+    if (TOUCH && !drops.length && !auto && now() - userAt > 2500) { lastT = 0; return; }   // táctil: reposo
     raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf && visible) raf = requestAnimationFrame(frame); }
@@ -347,9 +351,11 @@ function inkWord(big, BASE, INK) {
 }
 
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  // misma condición de móvil que css/90-movil.css: ahí el correo es pequeño y va sin tinta
+  const small = matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1100px)').matches;
   const hb = document.querySelector('.hero-big');
   if (hb) inkWord(hb, rgb('#ffffff'), rgb('#e30613'));
-  document.querySelectorAll('[data-ink]').forEach(el => {
+  if (!small) document.querySelectorAll('[data-ink]').forEach(el => {
     const [b, i] = el.dataset.ink.split(',').map(x => x.trim());
     inkWord(el, rgb(b), rgb(i));
   });
