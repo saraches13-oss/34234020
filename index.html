@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bungy System — Ingeniería de altura</title>
+<meta name="description" content="Bungy System S.L. — Rigging, estructuras, efectos especiales aéreos, espectáculos y actividades de altura. Desde 1993. Alpedrete, Madrid.">
+<meta name="theme-color" content="#0a0a0a">
+<!-- Versión de revisión: que no salga en buscadores. QUITAR esta línea (y robots.txt) al publicar la web definitiva -->
+<meta name="robots" content="noindex, nofollow">
+<!-- Estilos: el orden importa (el de móvil va el último) -->
+<link rel="stylesheet" href="css/00-fuentes.css">
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-cabecera-y-menu.css">
+<link rel="stylesheet" href="css/03-paginas.css">
+<link rel="stylesheet" href="css/10-inicio.css">
+<link rel="stylesheet" href="css/11-empresa.css">
+<link rel="stylesheet" href="css/12-ingenieria.css">
+<link rel="stylesheet" href="css/13-servicios.css">
+<link rel="stylesheet" href="css/14-seguridad.css">
+<link rel="stylesheet" href="css/15-material.css">
+<link rel="stylesheet" href="css/16-clientes.css">
+<link rel="stylesheet" href="css/17-contacto.css">
+<link rel="stylesheet" href="css/90-movil.css">
+</head>
+<body>
+
+<!-- ============ CABECERA ============ -->
+<header class="hud hud-top">
+  <a href="#inicio" class="brand" data-goto="inicio" aria-label="Bungy System, inicio">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span class="brand-word"><b>BUNGY</b>SYSTEM</span>
+  </a>
+  <a href="#contacto" class="btn btn-red hud-contact" data-goto="contacto">Contacto</a>
+</header>
+
+<!-- ============ CUERDA DE NAVEGACIÓN ============ -->
+<nav class="hud hud-bottom" aria-label="Secciones">
+  <button class="arrow" id="prev" type="button" aria-label="Sección anterior">←</button>
+  <div class="cable-wrap">
+    <span class="cable-fill" id="cable-fill"></span>
+    <ol class="cable" id="cable" aria-label="Secciones"></ol>
+  </div>
+  <button class="arrow arrow-next" id="next" type="button" aria-label="Siguiente sección">→</button>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4.3-2 1.4a11.5 11.5 0 0 0 6.1 6.1l1.4-2 4.3 1.5v2.6a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></symbol>
+  </defs>
+</svg>
+
+<main class="viewport" id="viewport">
+<div class="track" id="track">
+
+  <!-- ===================== 00 · HERO ===================== -->
+  <section class="panel hero" id="inicio" data-name="Inicio">
+    <figure class="hero-bg">
+      <img src="img/hero.jpg" alt="Saltador suspendido de un elástico rojo bajo una gran estructura de truss" onerror="this.hidden=true">
+      <!-- capas "vivas": humo que deriva y focos que respiran -->
+      <span class="smoke smoke-a" aria-hidden="true"></span>
+      <span class="smoke smoke-b" aria-hidden="true"></span>
+      <span class="spot-glow" aria-hidden="true"></span>
+    </figure>
+
+    <div class="hero-copy">
+      <p class="eyebrow mono">BUNGY SYSTEM S.L. · ALPEDRETE, MADRID</p>
+      <h1 class="hero-title">
+        <span class="hero-big">BUNGY</span>
+        <span class="visually-hidden">System</span>
+      </h1>
+      <p class="hero-sub">Estudiamos tus propuestas,<br><b>damos forma a tus ideas.</b></p>
+      <p class="hero-lead">Montajes aéreos, efectos especiales, eventos y actividades de ocio.</p>
+    </div>
+    <ul class="hero-specs mono" aria-label="Datos clave">
+      <li><b>1993</b><span>Desde</span></li>
+      <li><b>1.000 kg</b><span>Motores de cadena</span></li>
+      <li><b>100%</b><span>Máquinas propias</span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== 01 · EMPRESA ===================== -->
+  <section class="panel empresa" id="empresa" data-name="Empresa">
+    <figure class="slot side-img side-left">
+      <img src="img/empresa.jpg" alt="Técnico con casco y arnés frente a una estructura en el taller" loading="lazy" onerror="this.hidden=true">
+      <figcaption class="slot-ph"><span>empresa.jpg</span></figcaption>
+    </figure>
+
+    <div class="empresa-body">
+      <div>
+        <h2>Una empresa<br><em>de altura.</em></h2>
+      </div>
+
+      <div class="empresa-years">
+        <span class="years-num" id="years">33</span>
+        <span class="years-label mono">años de<br>experiencia</span>
+      </div>
+
+      <ol class="timeline">
+        <li><span class="tl-year">1991</span><h3>Formación</h3><p>Un proceso previo de formación y preparación de dos años.</p></li>
+        <li><span class="tl-year">1993</span><h3>Bungy Jumping S.L.</h3><p>Nace con la intención de enfocarse al mundo del salto con elástico.</p></li>
+        <li><span class="tl-year">2006</span><h3>Bungy System S.L.</h3><p>Ampliamos miras para cubrir cada vez más y mejor las necesidades del sector.</p></li>
+        <li class="tl-now"><span class="tl-year">Hoy</span><h3>Una firma especializada</h3><p>En todo tipo de montajes aéreos, efectos especiales, eventos y actividades de ocio.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · INGENIERÍA ===================== -->
+  <section class="panel ingenieria" id="ingenieria" data-name="Ingeniería">
+    <div class="ing-intro">
+      <h2>No compramos<br>las máquinas.<br><em>Las construimos.</em></h2>
+      <p>En el mundo de los efectos aéreos existe un gran vacío, en su mayoría por falta de medios
+        o de imaginación. Eso nos ha llevado a mejorar los sistemas tradicionales y a desarrollar
+        otros más innovadores, diseñados y fabricados por nosotros.</p>
+      <p class="classified mono"><span class="tag">Confidencial</span>
+        Esquema ilustrativo. Nuestros diseños no se publican.</p>
+    </div>
+
+    <div class="blueprint">
+      <div class="bp-3d" id="bp3d" aria-hidden="true"></div>
+      <span class="bp-tag mono">Plataforma de movimiento para vehículos · Modelo ilustrativo</span>
+      <span class="bp-hint mono" aria-hidden="true">↻ Arrastra para girar</span>
+      <!-- respaldo si no hay WebGL: esquema de la plataforma -->
+      <svg viewBox="0 0 800 560" class="bp-svg" aria-hidden="true">
+        <g class="draw load">
+          <path d="M210 190 L250 140 H520 L590 190 H640 V250 H160 V200 Z"/>
+          <circle cx="250" cy="255" r="34"/><circle cx="560" cy="255" r="34"/>
+        </g>
+        <g class="draw"><rect x="150" y="290" width="500" height="22" rx="4"/></g>
+        <g class="chain">
+          <line x1="200" y1="312" x2="250" y2="470"/><line x1="320" y1="312" x2="270" y2="470"/>
+          <line x1="370" y1="312" x2="420" y2="470"/><line x1="430" y1="312" x2="380" y2="470"/>
+          <line x1="480" y1="312" x2="530" y2="470"/><line x1="600" y1="312" x2="550" y2="470"/>
+        </g>
+        <g class="draw"><rect x="180" y="470" width="440" height="26" rx="4"/><line x1="60" y1="500" x2="740" y2="500"/></g>
+        <g class="dim"><path d="M680 290 V500 M670 290 H690 M670 500 H690"/></g>
+        <g class="label">
+          <text x="700" y="400">CARRERA · ███</text>
+          <text x="60" y="60">ESQUEMA NO VINCULANTE</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="specs">
+      <div class="gauge" aria-label="Carga máxima por motor: 1000 kilos">
+        <svg viewBox="0 0 200 120" aria-hidden="true">
+          <path class="g-track" d="M20 110 A80 80 0 0 1 180 110"/>
+          <path class="g-fill" id="gauge-fill" d="M20 110 A80 80 0 0 1 180 110"/>
+        </svg>
+        <div class="g-read"><b id="gauge-num">0</b><span class="mono">kg / motor</span></div>
+      </div>
+      <dl class="spec-list">
+        <div><dt class="mono">Motores de cadena</dt><dd>100 · 250 · 500 · 1.000 kg</dd></div>
+        <div><dt class="mono">Estructuras Gran Soport</dt><dd>Truss 40 × 40 y 52 × 52 cm</dd></div>
+        <div><dt class="mono">Sistemas</dt><dd>Diseño y fabricación propios</dd></div>
+        <div><dt class="mono">Para</dt><dd>Cine, TV, publicidad y directo</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== 03 · SERVICIOS ===================== -->
+  <section class="panel servicios" id="servicios" data-name="Servicios">
+    <div class="serv-head">
+      <h2>Lo que<br>hacemos<br><em>en el aire.</em></h2>
+      <p class="head-p mono">Pasa el ratón o pulsa cada franja</p>
+    </div>
+
+    <div class="strips" id="strips">
+      <article class="strip is-open" tabindex="0">
+        <img src="img/servicio-actividades.jpg" alt="" loading="lazy" onerror="this.hidden=true">
+        <span class="strip-n mono">01</span>
+        <span class="strip-v">Actividades de riesgo</span>
+        <div class="strip-info">
+          <h3>Actividades de riesgo</h3>
+          <p>Actividades de ocio en las que el público tiene mucho que decir, generando espectáculo y diversión. Ideal para ayuntamientos, ferias y eventos.</p>
+        </div>
+      </article>
+      <article class="strip" tabindex="0">
+        <img src="img/servicio-rigging.jpg" alt="" loading="lazy" onerror="this.hidden=true">
+        <span class="strip-n mono">02</span>
+        <span class="strip-v">Rigging y estructuras</span>
+        <div class="strip-info">
+          <h3>Rigging y estructuras</h3>
+          <p>Cuando la altura y la inaccesibilidad dificultan el montaje de escenografía, pantallas, iluminación o sonido. Tenemos el bagaje, el personal y el material para hacerlo con la mayor garantía y seguridad.</p>
+        </div>
+      </article>
+      <article class="strip" tabindex="0">
+        <img src="img/servicio-fx.jpg" alt="" loading="lazy" onerror="this.hidden=true">
+        <span class="strip-n mono">03</span>
+        <span class="strip-v">Efectos especiales</span>
+        <div class="strip-info">
+          <h3>Efectos especiales</h3>
+          <p>Creación y realización de toda clase de efectos especiales para cine, televisión, publicidad, eventos y espectáculos de todo tipo.</p>
+        </div>
+      </article>
+      <article class="strip" tabindex="0">
+        <img src="img/servicio-fx-aereos.jpg" alt="" loading="lazy" onerror="this.hidden=true">
+        <span class="strip-n mono">04</span>
+        <span class="strip-v">Efectos aéreos</span>
+        <div class="strip-info">
+          <h3>Efectos aéreos</h3>
+          <p>En espectáculos en directo, cine, televisión y publicidad. Mejoramos los sistemas tradicionales y desarrollamos otros más innovadores.</p>
+        </div>
+      </article>
+      <article class="strip" tabindex="0">
+        <img src="img/servicio-espectaculos.jpg" alt="" loading="lazy" onerror="this.hidden=true">
+        <span class="strip-n mono">05</span>
+        <span class="strip-v">Espectáculos aéreos</span>
+        <div class="strip-info">
+          <h3>Espectáculos aéreos</h3>
+          <p>Trabajamos con los mejores coreógrafos, bailarines y acróbatas. Danza vertical en interior y exterior: inauguraciones de edificios, centros comerciales, grandes obras y presentaciones de productos.</p>
+        </div>
+      </article>
+      <article class="strip" tabindex="0">
+        <img src="img/servicio-eventos.jpg" alt="" loading="lazy" onerror="this.hidden=true">
+        <span class="strip-n mono">06</span>
+        <span class="strip-v">Eventos</span>
+        <div class="strip-info">
+          <h3>Eventos</h3>
+          <p>En publicidad, cómo se presenta un producto es casi tan importante como el producto en sí. Estructuras modulables que se adaptan a cualquier espacio y son un excelente soporte publicitario.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 04 · SEGURIDAD ===================== -->
+  <section class="panel seguridad" id="seguridad" data-name="Seguridad">
+    <div class="seg-body">
+      <div>
+        <h2>Con la mayor<br>garantía<br><em>y seguridad.</em></h2>
+      </div>
+      <div class="rope-wrap">
+        <svg class="rope" aria-hidden="true"><path d=""/></svg>
+        <ol class="steps">
+          <li><span class="step-n mono">01</span><h3>El bagaje</h3><p>Desde 1993 trabajando en altura: del salto con elástico a todo tipo de montajes aéreos.</p></li>
+          <li><span class="step-n mono">02</span><h3>El personal</h3><p>Un equipo especializado en trabajos en altura y de difícil acceso.</p></li>
+          <li><span class="step-n mono">03</span><h3>El material</h3><p>Estructuras Gran Soport y motores de cadena de 100 a 1.000 kg.</p></li>
+        </ol>
+      </div>
+    </div>
+    <figure class="slot side-img side-right">
+      <img src="img/seguridad.jpg" alt="Mosquetón de seguridad con el cierre bloqueado" loading="lazy" onerror="this.hidden=true">
+      <figcaption class="slot-ph"><span>seguridad.jpg</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== 05 · MATERIAL ===================== -->
+  <section class="panel material" id="material" data-name="Material">
+    <div class="mat-side">
+      <h2>Material<br><em>técnico.</em></h2>
+      <p class="head-p">Cuerdas, conectores, arneses y aparatos de elevación: el mismo material con el que trabajamos cada día.</p>
+      <div class="mat-detail" id="mat-detail" aria-live="polite">
+        
+        <h3>Cuerdas y elásticos</h3>
+        <p class="mono">Estáticas · Dinámicas · Bungy</p>
+      </div>
+      <p class="mat-hint mono" aria-hidden="true">↔ Pasa el ratón: el material se balancea</p>
+    </div>
+
+    <!-- El material cuelga de una barra, como en el taller. Cada pieza se balancea con el ratón. -->
+    <div class="rack" id="rack">
+      <span class="rack-bar" aria-hidden="true"></span>
+      <article class="mat" tabindex="0" style="--cord:6;--h:46">
+        <span class="mat-cord" aria-hidden="true"></span>
+        <figure class="slot"><img src="img/material-cuerdas.jpg" alt="Cuerdas técnicas" loading="lazy" onerror="this.hidden=true"><figcaption class="slot-ph"><span>material-cuerdas.jpg</span></figcaption></figure>
+        <div class="mat-cap"><h3>Cuerdas y elásticos</h3><p class="mono">Estáticas · Dinámicas · Bungy</p></div>
+      </article>
+      <article class="mat" tabindex="0" style="--cord:16;--h:38">
+        <span class="mat-cord" aria-hidden="true"></span>
+        <figure class="slot"><img src="img/material-mosquetones.jpg" alt="Mosquetones" loading="lazy" onerror="this.hidden=true"><figcaption class="slot-ph"><span>material-mosquetones.jpg</span></figcaption></figure>
+        <div class="mat-cap"><h3>Mosquetones y conectores</h3><p class="mono">Acero · Aluminio · Cierre automático</p></div>
+      </article>
+      <article class="mat" tabindex="0" style="--cord:9;--h:44">
+        <span class="mat-cord" aria-hidden="true"></span>
+        <figure class="slot"><img src="img/material-arneses.jpg" alt="Arneses" loading="lazy" onerror="this.hidden=true"><figcaption class="slot-ph"><span>material-arneses.jpg</span></figcaption></figure>
+        <div class="mat-cap"><h3>Arneses</h3><p class="mono">Cuerpo completo · Espectáculo</p></div>
+      </article>
+      <article class="mat" tabindex="0" style="--cord:19;--h:36">
+        <span class="mat-cord" aria-hidden="true"></span>
+        <figure class="slot"><img src="img/material-poleas.jpg" alt="Poleas" loading="lazy" onerror="this.hidden=true"><figcaption class="slot-ph"><span>material-poleas.jpg</span></figcaption></figure>
+        <div class="mat-cap"><h3>Poleas y elevación</h3><p class="mono">Poleas · Bloqueadores · Motores</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 06 · CLIENTES ===================== -->
+  <section class="panel clientes" id="clientes" data-name="Clientes">
+    <div class="cli-head">
+      <h2>Han confiado<br><em>en nosotros.</em></h2>
+      <p class="head-p">Algunas de las marcas para las que hemos trabajado, siempre cumpliendo nuestros objetivos de una forma competente y segura.</p>
+      <p class="cli-hint mono" aria-hidden="true">Pasa el ratón por un nombre para detenerlos</p>
+    </div>
+    <!-- Créditos de película: los clientes suben despacio, agrupados por sector.
+         js/secciones/clientes.js duplica la lista para que el rollo no tenga fin; al pasar el ratón se para.
+         Al pasar por un nombre aparece dentro un estampado hecho con código que evoca al
+         cliente. Los estampados están en css/style.css, buscando li[data-b="..."]. -->
+    <div class="credits" id="credits">
+      <div class="credits-roll">
+        <div class="cr-group">
+          <h3 class="cr-role mono">Televisión</h3>
+          <ul class="client-wall"><li data-b="tve">TVE</li><li data-b="antena3">Antena 3</li><li data-b="telecinco">Telecinco</li><li data-b="cuatro">Cuatro</li><li data-b="canalplus">Canal+</li><li data-b="telemadrid">Telemadrid</li><li data-b="canalsur">Canal Sur</li></ul>
+        </div>
+        <div class="cr-group">
+          <h3 class="cr-role mono">Parques temáticos</h3>
+          <ul class="client-wall"><li data-b="terramitica">Terra Mítica</li><li data-b="islamagica">Isla Mágica</li></ul>
+        </div>
+        <div class="cr-group">
+          <h3 class="cr-role mono">Teatros</h3>
+          <ul class="client-wall"><li data-b="teatroespanol">Teatro Español</li><li data-b="teatroalbeniz">Teatro Albéniz</li></ul>
+        </div>
+        <div class="cr-group">
+          <h3 class="cr-role mono">Productoras</h3>
+          <ul class="client-wall"><li data-b="grupoarbol">Grupo Árbol</li><li data-b="videomedia">Videomedia</li></ul>
+        </div>
+        <div class="cr-group">
+          <h3 class="cr-role mono">Eventos</h3>
+          <ul class="client-wall"><li data-b="bailout">Bailout</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 · CONTACTO ===================== -->
+  <section class="panel contacto" id="contacto" data-name="Contacto">
+    <div class="ct-lead">
+      <h2>Tú solo <em>imagina.</em></h2>
+      <p>Cuéntanos tu proyecto. Hablas directamente con nosotros.</p>
+    </div>
+
+    <div class="ct-row ct-mail-row">
+      <button type="button" class="ct-giant ct-mail" data-copy="info@bungysystem.com" aria-label="info@bungysystem.com, copiar"><span class="ink-word" data-ink="#f4f4f1,#e30613">info@bungysystem.com</span></button>
+      <span class="c-actions">
+        <a class="c-btn" href="mailto:info@bungysystem.com" aria-label="Escribir un email" title="Escribir"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <button type="button" class="c-btn" data-copy="info@bungysystem.com" aria-label="Copiar email" title="Copiar"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+      </span>
+    </div>
+
+    <div class="ct-phones">
+      <div class="ct-phone">
+        <span class="c-label mono">Teléfono</span>
+        <div class="ct-row">
+          <button type="button" class="ct-giant ct-tel" data-copy="+34 616 43 97 83" aria-label="616 43 97 83, copiar">616 43 97 83</button>
+          <span class="c-actions">
+            <a class="c-btn" href="tel:+34616439783" aria-label="Llamar" title="Llamar"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+            <button type="button" class="c-btn" data-copy="+34 616 43 97 83" aria-label="Copiar teléfono" title="Copiar"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+          </span>
+        </div>
+      </div>
+      <div class="ct-phone">
+        <span class="c-label mono">Teléfono</span>
+        <div class="ct-row">
+          <button type="button" class="ct-giant ct-tel" data-copy="+34 616 43 97 85" aria-label="616 43 97 85, copiar">616 43 97 85</button>
+          <span class="c-actions">
+            <a class="c-btn" href="tel:+34616439785" aria-label="Llamar" title="Llamar"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+            <button type="button" class="c-btn" data-copy="+34 616 43 97 85" aria-label="Copiar teléfono" title="Copiar"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ct-foot mono">
+      <span class="c-label">Taller</span>
+      <span>C/ Labrantes, 1 · Nave 3 · 28430 Alpedrete, Madrid</span>
+      <a class="c-btn" href="https://www.google.com/maps/search/?api=1&amp;query=C%2F+Labrantes+1+Alpedrete+28430+Madrid" target="_blank" rel="noopener" aria-label="Cómo llegar (Google Maps)" title="Cómo llegar"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
+      <span class="legal">© <span id="yr">2026</span> Bungy System S.L.</span>
+      <span class="legal-links"><a href="legal.html#aviso-legal">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a></span>
+    </div>
+    <p class="toast mono" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+</div>
+</main>
+
+<!-- Librería del 3D (Three.js). En el servidor se usa la copia guardada en js/libs/ (no conecta con terceros).
+     Abriendo el archivo con doble clic el navegador no deja usarla, y entonces se carga de internet. -->
+<script>
+  (() => {
+    const cdn = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
+    const imports = location.protocol === 'file:'
+      ? { 'three': cdn + 'build/three.module.js', 'three/addons/': cdn + 'examples/jsm/' }
+      : { 'three': './js/libs/three/three.module.js', 'three/addons/': './js/libs/three/addons/' };
+    const map = document.createElement('script');
+    map.type = 'importmap';
+    map.textContent = JSON.stringify({ imports });
+    document.currentScript.after(map);
+  })();
+</script>
+<!-- Scripts. Las secciones van antes que paginas.js, que es quien las avisa al cambiar de página -->
+<script src="js/efectos/grano.js"></script>
+<script src="js/secciones/empresa.js"></script>
+<script src="js/secciones/ingenieria.js"></script>
+<script src="js/secciones/servicios.js"></script>
+<script src="js/secciones/seguridad.js"></script>
+<script src="js/secciones/material.js"></script>
+<script src="js/secciones/clientes.js"></script>
+<script src="js/secciones/contacto.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/secciones/ingenieria-3d.js"></script>
+<script src="js/efectos/tinta.js"></script>
+</body>
+</html>

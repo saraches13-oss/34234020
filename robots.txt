@@ -1,0 +1,4 @@
+# Versión de revisión: que los buscadores no la indexen.
+# Al publicar la web definitiva, BORRAR este archivo (y la etiqueta robots de index.html).
+User-agent: *
+Disallow: /

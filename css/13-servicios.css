@@ -1,0 +1,49 @@
+/* =========================================================
+   SERVICIOS — franjas que se abren
+   Cada franja es un servicio; al pasar el ratón se abre.
+   ========================================================= */
+
+.servicios { --panel-bg: var(--ink); --sx: 18%; --sy: 82%; display: grid; grid-template-columns: calc(var(--u) * 38) 1fr; gap: calc(var(--u) * 4); align-items: center; }
+.serv-head h2 { font-size: calc(var(--u) * 5.4); }
+.serv-head .head-p { margin-top: calc(var(--u) * 3); color: var(--grey); }
+.serv-head .head-p::before { content: "↔ "; color: var(--red); }
+
+.strips { display: flex; gap: calc(var(--u) * 1); height: 100%; }
+.strip {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer; outline-offset: -2px;
+  background: var(--steel); transition: flex-grow .7s var(--bungy);
+}
+.strip.is-open { flex-grow: 4.2; cursor: default; }
+.strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(.85) brightness(.55); transform: scale(1.08); transition: filter .7s, transform 1.2s var(--ease); }
+.strip.is-open img { filter: none; transform: scale(1); }
+.strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,.95) 0%, rgba(10,10,10,.2) 45%, transparent 70%); }
+.strip::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--red); z-index: 3; transition: width .6s var(--ease); }
+.strip.is-open::before { width: 100%; }
+.strip-n { position: absolute; z-index: 2; top: calc(var(--u) * 2); left: calc(var(--u) * 2); color: var(--red); background: rgba(10,10,10,.6); padding: 4px 6px; }
+.strip-v {
+  position: absolute; z-index: 2; left: 50%; bottom: calc(var(--u) * 3);
+  writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg);
+  font: 700 calc(var(--u) * 2.2)/1 var(--font); font-stretch: 115%; text-transform: uppercase; white-space: nowrap;
+  transition: opacity .3s;
+}
+.strip.is-open .strip-v { opacity: 0; }
+/* Fondo para leer el texto vertical: oscuro y desenfocado desde abajo, se desvanece
+   justo al llegar a la última letra. (El texto va girado 180°: en este elemento
+   "top" es la parte de abajo de la franja y "to bottom" sube hacia arriba.) */
+.strip-v::before {
+  content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw;
+  top: calc(var(--u) * -3 - 2px); bottom: calc(var(--u) * -1);
+  background:
+    linear-gradient(to bottom, rgba(227,6,19,.42), rgba(227,6,19,.1) calc(100% - var(--u) * 10), transparent),   /* rojo que sube y se apaga */
+    linear-gradient(to bottom, rgba(10,10,10,.72), rgba(10,10,10,.5) calc(100% - var(--u) * 10), transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u) * 10), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u) * 10), transparent);
+  pointer-events: none;
+}
+.strip-info { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: calc(var(--u) * 3.5);
+  opacity: 0; transform: translateY(20px); transition: opacity .35s, transform .5s var(--ease); pointer-events: none; }
+.strip.is-open .strip-info { opacity: 1; transform: none; transition-delay: .35s; }
+.strip-info h3 { font-size: calc(var(--u) * 3.2); margin-bottom: calc(var(--u) * 1.4); white-space: nowrap; }
+.strip-info p { color: #d8d8d4; max-width: 44ch; }

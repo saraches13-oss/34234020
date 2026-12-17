@@ -1,0 +1,59 @@
+/* =========================================================
+   CONTACTO — correo gigante y teléfonos
+   El correo lleva la tinta de BUNGY; los teléfonos se rellenan de rojo.
+   ========================================================= */
+
+.contacto { --panel-bg: var(--black); --sx: 70%; --sy: 55%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(var(--u) * 3); }
+.ct-lead { display: flex; align-items: baseline; gap: calc(var(--u) * 3); }
+.ct-lead h2 { font-size: calc(var(--u) * 4.2); }
+.ct-lead p { margin: 0; color: var(--soft); font-size: calc(var(--u) * 2); }
+.ct-row { display: flex; align-items: center; gap: calc(var(--u) * 2.4); }
+.c-actions { display: flex; gap: calc(var(--u) * 1); }
+.c-label { display: block; color: var(--red); margin-bottom: calc(var(--u) * .8); }
+
+/* El correo, enorme, con la tinta de BUNGY (js/efectos/tinta.js, data-ink) */
+.ct-giant { all: unset; cursor: pointer; display: block; white-space: nowrap; line-height: .95;
+  font-family: var(--font); font-weight: 900; font-stretch: 125%; font-size: calc(var(--u) * 9.6); letter-spacing: -.01em; color: var(--white); }
+.ink-word { display: inline-block; line-height: 1.2; }   /* deja sitio a los rabos de la g y la y */
+
+/* Teléfonos: letra hueca que se rellena de rojo al pasar el ratón */
+.ct-phones { display: flex; gap: calc(var(--u) * 7); margin-top: calc(var(--u) * 1); }
+.ct-tel { font-size: calc(var(--u) * 5.4); }
+.ct-tel .d { display: inline-block; padding: .06em 0 .2em; margin: -.06em 0 -.2em; color: transparent;
+  -webkit-text-stroke: max(1.5px, calc(var(--u) * .2)) rgba(244,244,241,.85);
+  background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 0 no-repeat; -webkit-background-clip: text; background-clip: text;
+  transition: background-size .45s var(--ease), transform .6s var(--bungy), -webkit-text-stroke-color .3s; }
+.ct-tel .d.sp { width: .28em; }
+.ct-tel:hover .d, .ct-tel:focus-visible .d { background-size: 100% 100%; -webkit-text-stroke-color: var(--red); filter: drop-shadow(0 0 calc(var(--u) * 2) rgba(227,6,19,.45)); }
+.ct-tel .d:hover { transform: translateY(.08em); }
+
+.ct-foot { display: flex; align-items: center; gap: calc(var(--u) * 1.4); margin-top: calc(var(--u) * 2); color: var(--white); }
+.ct-foot .c-label { margin: 0 calc(var(--u) * 1) 0 0; }
+.ct-foot .legal { margin: 0 0 0 calc(var(--u) * 6); color: var(--grey); }
+/* enlaces a legal.html: discretos, junto al © */
+.ct-foot .legal-links { color: var(--grey); }
+.ct-foot .legal-links a { color: var(--grey); transition: color .2s; }
+.ct-foot .legal-links a:hover { color: var(--white); }
+
+/* Iconos: solo el trazo, en rojo y con brillo propio */
+.c-btn {
+  display: grid; place-items: center; width: max(38px, calc(var(--u) * 4.4)); aspect-ratio: 1; padding: 0;
+  border: 0; background: none; color: var(--red); cursor: pointer;
+  filter: drop-shadow(0 0 3px rgba(255,40,50,.7)) drop-shadow(0 0 10px rgba(227,6,19,.45));
+  animation: icon-glow 4s ease-in-out infinite;
+  transition: color .25s, transform .35s var(--bungy), filter .25s;
+}
+.c-btn svg { width: 66%; height: 66%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.c-btn:hover, .c-btn:focus-visible { color: #ff4a52; transform: translateY(-3px) scale(1.08); animation: none;
+  filter: drop-shadow(0 0 3px rgba(255,90,95,.95)) drop-shadow(0 0 16px rgba(227,6,19,.85)); }
+.c-btn svg + svg { display: none; }
+.c-btn.copied { color: #fff; filter: drop-shadow(0 0 8px rgba(255,255,255,.6)); animation: none; }
+.c-btn.copied svg { display: none; }
+.c-btn.copied svg + svg { display: block; animation: pop .45s var(--bungy); }
+@keyframes icon-glow { 50% { filter: drop-shadow(0 0 2px rgba(255,40,50,.5)) drop-shadow(0 0 5px rgba(227,6,19,.25)); } }
+@keyframes pop { from { transform: scale(.4); } to { transform: scale(1); } }
+.ct-phone:nth-child(1) .c-btn { animation-delay: -1s; } .ct-phone:nth-child(2) .c-btn { animation-delay: -2s; } .ct-foot .c-btn { animation-delay: -3s; }
+
+.toast { position: absolute; z-index: 3; left: 50%; bottom: calc(var(--foot-h) + var(--u) * 2); transform: translate(-50%, 10px);
+  background: #fff; color: var(--black); padding: .8em 1.4em; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s var(--bungy); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

@@ -1,0 +1,73 @@
+/* =========================================================
+   CLIENTES — créditos de película
+   Los nombres suben solos. Al pasar el ratón por uno, se rellena con su estampado.
+   Para añadir un cliente: su <li data-b="nombre"> en index.html y su regla aquí abajo.
+   ========================================================= */
+
+.clientes { --panel-bg: var(--ink); --sx: 70%; --sy: 50%; display: grid; grid-template-columns: calc(var(--u) * 64) 1fr;
+  gap: calc(var(--u) * 6); align-items: center; }
+.cli-head h2 { font-size: calc(var(--u) * 6.4); }
+.cli-hint { margin-top: calc(var(--u) * 4); color: var(--grey); }
+.cli-hint::before { content: "↑ "; color: var(--red); }
+
+/* Créditos de película: suben despacio de abajo arriba, con fundido en los bordes */
+.credits { position: relative; align-self: stretch; overflow: hidden; margin: calc(var(--top) * -1) 0 calc(var(--bot) * -1);
+  -webkit-mask-image: linear-gradient(transparent 4%, #000 24%, #000 76%, transparent 96%);
+          mask-image: linear-gradient(transparent 4%, #000 24%, #000 76%, transparent 96%); }
+.credits-roll { animation: credits-roll var(--dur, 70s) linear infinite; will-change: transform; }
+/* se paran solo con el ratón encima de un nombre, no al entrar en la columna */
+.credits:has(.client-wall li:hover) .credits-roll { animation-play-state: paused; }
+@keyframes credits-roll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.cr-group { display: flex; flex-direction: column; align-items: center; padding: calc(var(--u) * 5) 0; text-align: center; }
+.cr-role { color: var(--red); letter-spacing: .32em; font-size: max(10px, calc(var(--u) * 1.1)); font-weight: 600; margin-bottom: calc(var(--u) * 2.2); }
+.cr-role::before, .cr-role::after { content: ""; display: inline-block; width: calc(var(--u) * 3); height: 1px; background: currentColor; vertical-align: middle; margin: 0 1.2em; opacity: .6; }
+.client-wall { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .6); }
+.client-wall li {
+  position: relative;
+  font: 800 calc(var(--u) * 5)/1.15 var(--font); font-stretch: 125%; text-transform: uppercase; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.5); transition: -webkit-text-stroke-color .3s;
+}
+/* estampado de cada cliente, recortado por las letras: evoca sus colores y alguna forma, sin copiar logos */
+.cl-photo { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; -webkit-text-stroke: 0;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent;
+  opacity: 0; transition: opacity .45s; }
+.client-wall li:hover { -webkit-text-stroke-color: rgba(255,255,255,.9); }
+.client-wall li:hover .cl-photo { opacity: 1; animation: cl-drift 7s ease-in-out infinite alternate; }
+@keyframes cl-drift { from { background-position: 0 0; } to { background-position: 3em -.6em; } }
+li[data-b="tve"] .cl-photo { background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px),
+  linear-gradient(105deg, #ff7a00 0 30%, #ff4d00 52%, #0a3d91 53%, #1c6fd1); }
+li[data-b="antena3"] .cl-photo { background:
+  linear-gradient(60deg, transparent 47%, rgba(255,255,255,.45) 48% 52%, transparent 53%) 0 0 / .9em .9em,
+  linear-gradient(-60deg, transparent 47%, rgba(255,255,255,.3) 48% 52%, transparent 53%) 0 0 / .9em .9em,
+  linear-gradient(110deg, #ffb300, #ff6a00 45%, #e8170e) 0 0 / 200% 100%; }
+/* su logo actual: el 5 de Telecinco, en blanco sobre su azul */
+li[data-b="telecinco"] .cl-photo { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%3E%3Ctext%20x%3D%2720%27%20y%3D%2733%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-weight%3D%27900%27%20font-style%3D%27italic%27%20font-size%3D%2734%27%20fill%3D%27%23fff%27%3E5%3C%2Ftext%3E%3C%2Fsvg%3E") 0 0 / .32em .32em, linear-gradient(#2c47a8, #1d2f75); }
+/* el punto de su logo, en blanco sobre su rojo */
+li[data-b="cuatro"] .cl-photo { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2726%27%20height%3D%2726%27%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%278%27%20r%3D%274.6%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") 0 0 / .3em .3em, linear-gradient(#e2001a, #b80015); }
+li[data-b="canalplus"] .cl-photo { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2722%27%20height%3D%2722%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M9%204h4v5h5v4h-5v5H9v-5H4V9h5z%27%2F%3E%3C%2Fsvg%3E") 0 0 / .55em .55em, #0d0d0d; }
+/* la estrella blanca en el pentágono de cinco colores */
+li[data-b="telemadrid"] .cl-photo { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2744%27%20height%3D%2744%27%3E%3Cpath%20fill%3D%27%23f26b1d%27%20d%3D%27M22%2023L22.0%2C5.0L39.1%2C17.4Z%27%2F%3E%3Cpath%20fill%3D%27%234b1e78%27%20d%3D%27M22%2023L39.1%2C17.4L32.6%2C37.6Z%27%2F%3E%3Cpath%20fill%3D%27%23e3001b%27%20d%3D%27M22%2023L32.6%2C37.6L11.4%2C37.6Z%27%2F%3E%3Cpath%20fill%3D%27%231196b4%27%20d%3D%27M22%2023L11.4%2C37.6L4.9%2C17.4Z%27%2F%3E%3Cpath%20fill%3D%27%23a8c813%27%20d%3D%27M22%2023L4.9%2C17.4L22.0%2C5.0Z%27%2F%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M22.0%2013.0L24.5%2019.6L31.5%2019.9L26.0%2024.3L27.9%2031.1L22.0%2027.2L16.1%2031.1L18.0%2024.3L12.5%2019.9L19.5%2019.6Z%27%2F%3E%3C%2Fsvg%3E") 0 0 / .72em .72em, #fff; }
+/* el sol blanco en forma de C, sobre verde */
+li[data-b="canalsur"] .cl-photo { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%3E%3Cg%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27%20fill%3D%27none%27%20stroke-linecap%3D%27butt%27%3E%3Cpath%20d%3D%27M25.5%2015.2A7%207%200%201%200%2025.5%2024.8%27%2F%3E%3Cpath%20d%3D%27M31.0%2C20.0L36.0%2C20.0%27%2F%3E%3Cpath%20d%3D%27M27.8%2C27.8L31.3%2C31.3%27%2F%3E%3Cpath%20d%3D%27M20.0%2C31.0L20.0%2C36.0%27%2F%3E%3Cpath%20d%3D%27M12.2%2C27.8L8.7%2C31.3%27%2F%3E%3Cpath%20d%3D%27M9.0%2C20.0L4.0%2C20.0%27%2F%3E%3Cpath%20d%3D%27M12.2%2C12.2L8.7%2C8.7%27%2F%3E%3Cpath%20d%3D%27M20.0%2C9.0L20.0%2C4.0%27%2F%3E%3Cpath%20d%3D%27M27.8%2C12.2L31.3%2C8.7%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / .62em .62em, linear-gradient(110deg, #9ccc84, #4db848); }
+/* la rosa de los vientos de su logo, sobre su azul */
+li[data-b="terramitica"] .cl-photo { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2744%27%20height%3D%2744%27%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%2715%27%20fill%3D%27none%27%20stroke%3D%27%23f5c518%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20fill%3D%27%23f5c518%27%20d%3D%27M18.8%2C22.0L22.0%2C4.0L25.2%2C22.0Z%27%2F%3E%3Cpath%20fill%3D%27%23e3001b%27%20d%3D%27M19.7%2C19.7L29.1%2C14.9L24.3%2C24.3Z%27%2F%3E%3Cpath%20fill%3D%27%23f5c518%27%20d%3D%27M22.0%2C18.8L40.0%2C22.0L22.0%2C25.2Z%27%2F%3E%3Cpath%20fill%3D%27%23e3001b%27%20d%3D%27M24.3%2C19.7L29.1%2C29.1L19.7%2C24.3Z%27%2F%3E%3Cpath%20fill%3D%27%23f5c518%27%20d%3D%27M25.2%2C22.0L22.0%2C40.0L18.8%2C22.0Z%27%2F%3E%3Cpath%20fill%3D%27%23e3001b%27%20d%3D%27M24.3%2C24.3L14.9%2C29.1L19.7%2C19.7Z%27%2F%3E%3Cpath%20fill%3D%27%23f5c518%27%20d%3D%27M22.0%2C25.2L4.0%2C22.0L22.0%2C18.8Z%27%2F%3E%3Cpath%20fill%3D%27%23e3001b%27%20d%3D%27M19.7%2C24.3L14.9%2C14.9L24.3%2C19.7Z%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%272.6%27%20fill%3D%27%23e3001b%27%2F%3E%3C%2Fsvg%3E") 0 0 / .72em .72em, linear-gradient(#21479e, #13306f); }
+li[data-b="islamagica"] .cl-photo { background:
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2716%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.75%27%20stroke-width%3D%272.5%27%20d%3D%27M0%208c5-6%2015-6%2020%200s15%206%2020%200%27%2F%3E%3C%2Fsvg%3E") 0 0 / 1.1em .45em,
+  radial-gradient(circle at 80% 20%, #ffe066 0 .5em, transparent .55em),
+  linear-gradient(#22c1d6, #0a6e9e); }
+li[data-b="teatroespanol"] .cl-photo { background:
+  linear-gradient(transparent 82%, #d9a91a 82% 88%, transparent 88%),
+  repeating-linear-gradient(90deg, #4a000c 0, #c0001e .22em, #6d0013 .45em); }
+li[data-b="teatroalbeniz"] .cl-photo { background:
+  repeating-radial-gradient(circle at 50% 100%, #e3b23c 0 .07em, #1a1408 .07em .2em) 0 0 / .8em .5em, #1a1408; }
+li[data-b="grupoarbol"] .cl-photo { background:
+  radial-gradient(ellipse .16em .26em at 50% 50%, #9ad14b 98%, transparent) 0 0 / .5em .5em,
+  radial-gradient(ellipse .2em .3em at 50% 50%, #3f8f2e 98%, transparent) .25em .25em / .5em .5em,
+  #1d4a1a; }
+li[data-b="videomedia"] .cl-photo { background:
+  repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 4px),
+  linear-gradient(90deg, #c0c0c0 0 14.3%, #c0c000 0 28.6%, #00c0c0 0 42.9%, #00c000 0 57.1%, #c000c0 0 71.4%, #c00000 0 85.7%, #0000c0 0) 0 0 / 100% 100%; }
+li[data-b="bailout"] .cl-photo { background:
+  radial-gradient(circle, #fff 0 .04em, transparent .06em) 0 0 / .45em .45em,
+  conic-gradient(from 30deg, #ff2bd6, #7a2bff, #2bd9ff, #ff2bd6) 0 0 / 150% 150%; }

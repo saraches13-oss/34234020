@@ -1,0 +1,52 @@
+/* =========================================================
+   EMPRESA — historia y años
+   Años de experiencia y la cronología con su línea roja animada.
+   ========================================================= */
+
+.empresa { --panel-bg: var(--ink); --sx: 78%; --sy: 22%; padding-left: calc(36vw + var(--pad)); }
+.empresa-body { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4); }
+.empresa-years { display: flex; align-items: flex-end; gap: calc(var(--u) * 3); }
+.years-num { font: 900 calc(var(--u) * 17)/.78 var(--font); font-stretch: 125%; color: transparent; -webkit-text-stroke: 2px var(--red); }
+.years-label { color: var(--grey); padding-bottom: .4em; }
+
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.timeline li { position: relative; padding: calc(var(--u) * 3) calc(var(--u) * 2.5) 0 0; }
+.timeline li::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--red); }
+.timeline .tl-now::before { background: var(--red); box-shadow: 0 0 0 6px rgba(227,6,19,.2); }
+.tl-year { display: block; font: 800 calc(var(--u) * 4)/1 var(--font); font-stretch: 125%; margin-bottom: calc(var(--u) * 1.2); text-transform: uppercase; }
+.timeline h3 { margin-bottom: 6px; font-size: .95em; color: var(--red); }
+.timeline p { color: var(--soft); font-size: .92em; }
+
+/* Animación de la historia: una línea roja recorre la cronología, cada punto se enciende
+   cuando llega, y luego una chispa vuelve a recorrerla cada pocos segundos. */
+.timeline { position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--red); box-shadow: 0 0 10px rgba(227,6,19,.7); }
+.timeline::after { content: ""; position: absolute; top: -5px; left: 0; width: calc(var(--u) * 9); height: 10px; translate: -100% 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 100% 50%, #fff 0 6%, rgba(255,60,70,.95) 14%, rgba(227,6,19,.4) 45%, transparent 72%); filter: blur(.5px); }
+.timeline li > * { transition: opacity .6s var(--ease), transform .8s var(--bungy); }
+body.pager .empresa:not(.in) .timeline li > * { opacity: 0; transform: translateY(calc(var(--u) * 1.6)); }
+/* .tl-run lo pone js/secciones/empresa.js cada vez que se entra en Empresa: así la línea y el contador
+   de años arrancan juntos (a los --d segundos, cuando la página ya ha llegado) */
+.timeline { --d: .6s; }
+.timeline.tl-run::before { animation: tl-line 2.4s linear var(--d) both; }
+.timeline.tl-run::after { animation: tl-spark 6.5s linear var(--d) infinite; }
+.timeline.tl-run li::before { animation: tl-dot 6.5s ease-out infinite; }
+.timeline.tl-run li:nth-child(1)::before { animation-delay: var(--d); }
+.timeline.tl-run li:nth-child(2)::before { animation-delay: calc(var(--d) + .6s); }
+.timeline.tl-run li:nth-child(3)::before { animation-delay: calc(var(--d) + 1.2s); }
+.timeline.tl-run li:nth-child(4)::before { animation-delay: calc(var(--d) + 1.8s); }
+.empresa.in .timeline li:nth-child(1) > * { transition-delay: .6s; }
+.empresa.in .timeline li:nth-child(2) > * { transition-delay: 1.2s; }
+.empresa.in .timeline li:nth-child(3) > * { transition-delay: 1.8s; }
+.empresa.in .timeline li:nth-child(4) > * { transition-delay: 2.4s; }
+@keyframes tl-line { from { width: 0; } to { width: 100%; } }
+@keyframes tl-spark { 0% { left: 0; opacity: 1; } 37% { left: 100%; opacity: 1; } 40%, 100% { left: 100%; opacity: 0; } }
+@keyframes tl-dot {
+  0% { transform: scale(1); }
+  4% { transform: scale(1.9); background: #fff; box-shadow: 0 0 0 4px rgba(227,6,19,.5), 0 0 22px 4px rgba(227,6,19,.8); }
+  18%, 100% { transform: scale(1); }
+}
+/* "Hoy" se queda latiendo como un radar */
+.timeline .tl-now::after { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--red); opacity: 0; pointer-events: none; }
+.timeline.tl-run .tl-now::after { animation: tl-radar 2.2s ease-out calc(var(--d) + 2.2s) infinite; }
+@keyframes tl-radar { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(4.2); opacity: 0; } }

@@ -1,0 +1,96 @@
+/* =========================================================
+   CABECERA Y CUERDA DE NAVEGACIÓN
+   Logo de arriba y la cuerda de abajo con un mosquetón por sección.
+   Al final: cómo cambian cuando se está en la página roja (Seguridad).
+   ========================================================= */
+
+/* =========================================================
+   CABECERA
+   ========================================================= */
+.hud { position: fixed; left: 0; right: 0; z-index: 50; display: flex; align-items: center; padding: 0 var(--pad); }
+.hud-top { top: 0; height: var(--hud-h); justify-content: space-between; gap: 24px;
+  background: linear-gradient(rgba(10,10,10,.85), rgba(10,10,10,0)); }
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-dot {
+  width: max(18px, calc(var(--u) * 2)); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0 6%, #ff4b4b 18%, var(--red) 45%, var(--red-deep) 100%);
+  box-shadow: 0 0 18px rgba(227, 6, 19, .55); position: relative;
+}
+.brand-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--red);
+  animation: beacon 3.6s cubic-bezier(.2,.6,.3,1) infinite; }
+@keyframes beacon { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+.on-red .brand-dot::after { border-color: var(--black); }
+.brand-word { transition: letter-spacing .6s var(--bungy); }
+.brand:hover .brand-word { letter-spacing: .38em; }
+.brand-word { font: 500 max(12px, calc(var(--u) * 1.4))/1 var(--font); font-stretch: 125%; letter-spacing: .32em; }
+.brand-word b { color: var(--red); font-weight: 700; }
+
+.hud-contact { display: none; } /* en escritorio el contacto vive en la cuerda */
+
+/* =========================================================
+   CUERDA DE NAVEGACIÓN (pie)
+   ========================================================= */
+.hud-bottom { bottom: 0; height: var(--foot-h); gap: calc(var(--u) * 3);
+  background: linear-gradient(rgba(10,10,10,0), rgba(10,10,10,.75)); }
+
+.arrow {
+  flex: none; width: max(40px, calc(var(--u) * 4.6)); aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(10,10,10,.5); cursor: pointer;
+  font-size: max(16px, calc(var(--u) * 1.8)); line-height: 1;
+  transition: background .25s, border-color .25s, opacity .25s, transform .25s;
+}
+.arrow:hover { background: var(--red); border-color: var(--red); }
+.arrow:disabled { opacity: .25; cursor: default; background: none; border-color: var(--line); }
+.arrow-next:not(:disabled) { border-color: var(--red); }
+
+.cable-wrap { position: relative; flex: 1; height: 100%; display: flex; align-items: center; }
+.cable-wrap::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,.18); }
+.cable-fill { position: absolute; left: 0; top: 50%; height: 2px; width: 0; background: var(--red);
+  box-shadow: 0 0 10px var(--red); transition: width .9s var(--bungy); }
+.cable { position: relative; display: flex; justify-content: space-between; width: 100%; }
+.cable button {
+  position: relative; display: grid; place-items: center; width: 28px; height: 40px;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+/* el mosquetón */
+.cable button::before {
+  content: ""; width: 12px; height: 20px; border-radius: 7px; border: 2px solid rgba(255,255,255,.45);
+  background: var(--black); transition: all .35s var(--bungy);
+}
+.cable button.done::before { border-color: var(--red); }
+.cable button.current::before { width: 16px; height: 28px; border-radius: 9px; border-color: var(--red); background: var(--red); box-shadow: 0 0 14px var(--red); }
+.cable button:hover::before { border-color: #fff; }
+.cable button span {
+  position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 6px); white-space: nowrap;
+  font: 500 max(10px, calc(var(--u) * 1))/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--grey); transform: translate(-50%, 0); transition: color .3s;
+}
+.cable button:hover span { color: var(--white); }
+.cable button.current span { color: var(--white); font-weight: 600; }
+.cable button.current span::before { content: ""; position: absolute; left: 50%; top: -9px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--red); }
+.on-red .cable button span { color: rgba(255,255,255,.7); }
+.on-red .cable button.current span { color: #fff; }
+.on-red .cable button.current span::before { background: var(--black); }
+
+/* Contacto: siempre en rojo y brillando */
+.cable button.cta span { padding: 6px 10px; margin-bottom: -2px; border-radius: 99px; background: var(--red); color: #fff; font-weight: 600;
+  box-shadow: 0 0 14px rgba(227,6,19,.7); animation: cta-glow 2.6s ease-in-out infinite; }
+.cable button.cta::before { border-color: var(--red); box-shadow: 0 0 10px var(--red); }
+.cable button.cta:hover span { background: #fff; color: var(--black); }
+.cable button.cta.current span::before { display: none; }
+@keyframes cta-glow { 50% { box-shadow: 0 0 26px rgba(227,6,19,1), 0 0 6px rgba(255,80,80,.8); } }
+.on-red .cable button.cta span { background: var(--black); color: #fff; box-shadow: 0 0 14px rgba(0,0,0,.4); animation: none; }
+.on-red .cable button.cta::before { border-color: var(--black); box-shadow: none; }
+
+/* HUD sobre la página roja */
+.hud-top, .hud-bottom, .brand-dot, .brand-word b, .cable-fill { transition: background .5s, color .5s, box-shadow .5s, width .9s var(--bungy); }
+.on-red .hud-top { background: linear-gradient(rgba(195,1,2,.9), rgba(195,1,2,0)); }
+.on-red .hud-bottom { background: none; }
+.on-red .brand-word b { color: var(--black); }
+.on-red .brand-dot { background: var(--black); box-shadow: none; }
+.on-red .hud-top .btn-red { background: var(--black); border-color: var(--black); }
+.on-red .cable-fill { background: var(--black); box-shadow: none; }
+.on-red .cable button.current::before, .on-red .cable button.done::before { border-color: var(--black); }
+.on-red .cable button.current::before { background: var(--black); box-shadow: none; }
+.on-red .arrow { background: rgba(0,0,0,.25); border-color: rgba(0,0,0,.4); }

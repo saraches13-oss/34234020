@@ -1,0 +1,98 @@
+/* =========================================================
+   MÓVIL Y TABLET EN VERTICAL
+   Todos los ajustes de móvil juntos, por sección. Este archivo va el último
+   a propósito: sus reglas tienen que ganar a las de las secciones.
+   Al final: si el usuario pide "menos movimiento", se quitan las animaciones.
+   ========================================================= */
+
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1100px) {
+  /* General: cabecera y páginas una debajo de otra */
+  :root { --u: 1vw; --hud-h: 60px; --pad: 22px; }
+  .hud-bottom { display: none; }
+  .hud-top { gap: 12px; }
+  .brand-word { font-size: 12px; letter-spacing: .2em; }
+  .hud-top .btn { padding: .7em 1em; font-size: 11px; }
+  .hud-contact { display: inline-flex; } /* en móvil no hay cuerda: se queda el botón */
+
+  .viewport { height: auto; overflow: visible; }
+  .track { display: block; transform: none !important; }
+  .panel { width: auto; height: auto; min-height: 100svh; overflow: hidden;
+    display: flex !important; flex-direction: column; justify-content: center; align-items: stretch !important; gap: 36px;
+    padding: calc(var(--hud-h) + 40px) var(--pad) 56px !important; }
+  .panel h2, .ing-intro h2, .serv-head h2, .seguridad h2 { font-size: clamp(28px, 8.4vw, 64px); font-stretch: 112%; }
+
+  /* Inicio */
+  .hero-big { font-size: 17vw; }
+  .hero-sub { font-size: 15px; letter-spacing: .08em; }
+  .hero-specs { position: relative; right: auto; bottom: auto; gap: 16px; text-align: left; }
+  .hero-specs li { border-right: 0; padding-right: 0; border-left: 2px solid var(--red); padding-left: 10px; }
+  .hero-specs b { font-size: 20px; white-space: nowrap; }
+  .hero-specs li { flex: 1 1 auto; }
+  .hero-specs span { font-size: 9px; letter-spacing: .1em; }
+  .hero-bg img { object-position: 80% 50%; }
+  .hero-bg::after { background: linear-gradient(0deg, rgba(10,10,10,.95) 25%, rgba(10,10,10,.4) 70%, rgba(10,10,10,.6)); }
+
+  /* Imágenes laterales y Empresa */
+  .side-img { position: relative; width: auto !important; aspect-ratio: 4/5; margin: 0 calc(var(--pad) * -1); }
+  .side-left { -webkit-mask-image: linear-gradient(0deg, transparent, #000 40%); mask-image: linear-gradient(0deg, transparent, #000 40%); }
+  .empresa-body { height: auto; gap: 32px; }
+  .years-num { font-size: 34vw; }
+  .timeline { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .timeline::before, .timeline::after { display: none; }
+
+  /* Ingeniería */
+  .blueprint { height: auto; width: auto; aspect-ratio: 1; margin: 0 calc(var(--pad) * -1); }
+  .bp-tag { bottom: 4px; white-space: normal; text-align: center; width: 90%; font-size: 9px; }
+  .bp-hint { display: none; }
+  .gauge { max-width: 320px; width: 100%; justify-self: center; }
+
+  /* Servicios */
+  .strips { flex-direction: column; height: auto; gap: 14px; }
+  .strip, .strip.is-open { flex: none; height: 64vw; cursor: default; }
+  .strip img { filter: none; transform: none; }
+  .strip-v { display: none; }
+  .strip-info { opacity: 1; transform: none; padding: 18px; }
+  .strip-info h3 { font-size: 20px; white-space: normal; }
+  .serv-head .head-p { display: none; }
+
+  /* Seguridad */
+  .seg-body { height: auto; gap: 40px; }
+  .rope { display: none; }
+  .steps { grid-template-columns: 1fr; padding-top: 0; gap: 24px; }
+  .steps li { padding-left: 44px; }
+  .steps li::before { top: 2px; }
+
+  /* Material */
+  .mat-detail, .mat-hint, .rack-bar, .mat-cord, .rack::before, .rack::after { display: none; }
+  .rack { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; padding: 0; margin: 0; }
+  .mat { padding: 0; transform: none !important; cursor: default; }
+  .mat .slot { height: auto; aspect-ratio: 1; margin: 0; }
+  .mat .slot img { filter: none; }
+  .mat { align-items: stretch; }
+  .mat-cap { position: static; margin-top: 10px; }
+  .mat .slot::after { background: none; }
+  .mat-cap h3, .mat-cap p { display: block; }
+  .mat-cap h3 { font-size: 15px; margin: 4px 0 2px; }
+  .mat-cap p { font-size: 9px; color: var(--soft); }
+  /* Clientes */
+  .client-wall li { font-size: 6.4vw; white-space: nowrap; }
+  .credits { margin: 0; -webkit-mask-image: none; mask-image: none; }
+  .credits-roll { animation: none; }
+  .cr-copy, .cli-hint { display: none; }
+  .cr-group { padding: 18px 0; }
+
+  /* Contacto */
+  .ct-lead { flex-direction: column; gap: 8px; }
+  .ct-lead h2 { font-size: 9vw; }
+  .ct-row { flex-wrap: wrap; gap: 10px; }
+  .ct-giant { font-size: 5.4vw; }
+  .ct-tel { font-size: 8.4vw; }
+  .ct-phones { flex-direction: column; gap: 22px; }
+  .ct-foot { flex-wrap: wrap; }
+  .ct-foot .legal { margin: 12px 0 0; width: 100%; }
+  .ct-foot .legal-links { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

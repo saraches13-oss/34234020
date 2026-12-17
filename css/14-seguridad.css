@@ -1,0 +1,23 @@
+/* =========================================================
+   SEGURIDAD — página roja
+   Los pasos de seguridad unidos por una cuerda.
+   ========================================================= */
+
+.seguridad { background: var(--red-photo); color: #fff; padding-right: calc(34vw + var(--pad)); }
+.seguridad .side-img { width: 34vw; }
+.seguridad .idx { color: #fff; }
+.seguridad h2 { font-size: calc(var(--u) * 7.4); }
+.seguridad .steps h3 { font-size: 1.6em; }
+.seguridad h2 em { color: var(--black); }
+.seg-body { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 7); }
+.rope-wrap { position: relative; }
+/* la cuerda la dibuja js/secciones/seguridad.js pasando por el centro de cada mosquetón */
+.rope { position: absolute; left: 0; top: 0; width: 100%; height: 60px; overflow: visible; }
+.rope path { fill: none; stroke: var(--black); stroke-width: 6; stroke-linecap: round; stroke-dasharray: var(--len, 3000); stroke-dashoffset: var(--len, 3000); transition: stroke-dashoffset 2.5s var(--ease) .3s; }
+.in .rope path { stroke-dashoffset: 0; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 2.5); padding-top: 60px; }
+.steps li { position: relative; }
+.steps li::before { content: ""; position: absolute; top: -52px; left: 0; width: 22px; height: 36px; border: 4px solid var(--black); border-radius: 12px; background: var(--red-photo); }
+.step-n { display: block; margin-bottom: 8px; opacity: .85; }
+.steps h3 { font-size: 1.3em; margin-bottom: 6px; }
+.steps p { font-size: .9em; opacity: .92; }

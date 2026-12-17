@@ -1,0 +1,51 @@
+/* =========================================================
+   INGENIERÍA — render 3D y medidor
+   El hueco del 3D (js/secciones/ingenieria-3d.js) y el medidor de 1000 kg.
+   ========================================================= */
+
+.ingenieria { --panel-bg: var(--black); --sx: 55%; --sy: 70%; display: grid; align-items: center; gap: calc(var(--u) * 4);
+  grid-template-columns: calc(var(--u) * 48) 1fr calc(var(--u) * 34); }
+.ing-intro, .specs { position: relative; z-index: 2; }
+.ing-intro h2 { font-size: calc(var(--u) * 5); font-stretch: 115%; }
+.ing-intro p { margin-top: calc(var(--u) * 2.5); color: var(--soft); max-width: 46ch; }
+.classified { display: flex; align-items: center; gap: 12px; color: var(--grey) !important; }
+.tag { flex: none; background: var(--red); color: #fff; padding: 4px 8px; }
+
+/* El render ocupa todo el hueco entre los textos, de arriba abajo y sin marco; escala con --u como el texto */
+.blueprint { position: relative; z-index: 1; align-self: stretch;
+  margin: calc(var(--top) * -1) calc(var(--u) * -10) calc(var(--bot) * -1); }
+.bp-3d { position: absolute; inset: 0; z-index: 1; cursor: grab; }
+.bp-3d:active { cursor: grabbing; }
+.bp-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.has-3d .bp-svg { display: none; }
+.bp-tag, .bp-hint { position: absolute; z-index: 2; pointer-events: none; color: var(--grey); bottom: calc(var(--bot) + var(--u) * 1); }
+.bp-tag { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.bp-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--red); vertical-align: 1px; }
+.bp-hint { left: 50%; transform: translateX(-50%); bottom: calc(var(--bot) - var(--u) * 2.2); opacity: 0; transition: opacity .6s .8s; }
+.has-3d .bp-hint { opacity: .7; }
+.bp-svg { position: absolute; left: 10%; top: 18%; width: 80%; height: 64%; display: block; }
+.bp-svg g { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1.5; }
+.bp-svg .draw path, .bp-svg .draw rect, .bp-svg .draw line { stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 2.4s var(--ease) .3s; }
+.in .bp-svg .draw path, .in .bp-svg .draw rect, .in .bp-svg .draw line { stroke-dashoffset: 0; }
+.bp-svg .chain line { stroke: var(--red); stroke-width: 4; stroke-dasharray: 8 6; }
+.in .bp-svg .chain line { animation: chain 1.2s linear infinite; }
+@keyframes chain { to { stroke-dashoffset: -28; } }
+.bp-svg .gear { stroke: var(--red); transform-origin: 400px 215px; }
+.in .bp-svg .gear { animation: spin 6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.bp-svg .load rect { fill: rgba(227,6,19,.12); }
+.bp-svg .dim { stroke: rgba(255,255,255,.3); stroke-width: 1; stroke-dasharray: 4 4; }
+.bp-svg .label { fill: var(--grey); stroke: none; font: 13px var(--mono); letter-spacing: .1em; }
+
+.specs { display: grid; gap: calc(var(--u) * 3); }
+.gauge { position: relative; }
+.gauge svg { width: 100%; display: block; overflow: visible; }
+.g-track, .g-fill { fill: none; stroke-width: 14; }
+.g-track { stroke: var(--steel); }
+.g-fill { stroke: var(--red); stroke-dasharray: 252; stroke-dashoffset: 252; transition: stroke-dashoffset 2.2s var(--ease); filter: drop-shadow(0 0 10px rgba(227,6,19,.6)); }
+.g-read { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; }
+.g-read b { display: block; font: 900 calc(var(--u) * 6.5)/1 var(--font); font-stretch: 125%; }
+.g-read span { color: var(--grey); }
+.spec-list > div { padding: calc(var(--u) * 1.2) 0; border-top: 1px solid var(--line); }
+.spec-list dt { color: var(--red); margin-bottom: 2px; }
+.spec-list dd { font-weight: 600; font-stretch: 110%; }
