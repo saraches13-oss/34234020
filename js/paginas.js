@@ -2,7 +2,8 @@
    PÁGINAS — el pase de diapositivas
    Un gesto (rueda, flecha, swipe, teclado o clic en la cuerda) = una página.
    La página entra deslizando y "rebota" al encajar, como un salto bungy.
-   En móvil no hay diapositivas: scroll vertical normal.
+   En móvil cada sección es una pantalla y el scroll encaja de una en una
+   (lo hace el CSS: css/90-movil.css); a la derecha, un punto por página.
 
    Cada vez que se llega a una página se lanza el evento 'bs:page'
    con el id de la sección (p. ej. 'empresa'). Los archivos de
@@ -41,6 +42,20 @@
     return b;
   });
 
+  /* ---------- Móvil: un punto por página a la derecha ---------- */
+  const dotsBox = document.createElement('nav');
+  dotsBox.className = 'm-dots';
+  dotsBox.setAttribute('aria-label', 'Páginas');
+  const dots = panels.map((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Ir a ${p.dataset.name}`);
+    b.addEventListener('click', () => go(i));
+    dotsBox.append(b);
+    return b;
+  });
+  body.append(dotsBox);
+
   /* ---------- Ir a una página ---------- */
   function go(i, instant = false) {
     i = Math.max(0, Math.min(panels.length - 1, i));
@@ -67,10 +82,11 @@
       k.classList.toggle('done', j < index);
       k.toggleAttribute('aria-current', j === index);
     });
+    dots.forEach((d, j) => d.classList.toggle('current', j === index));
     cableFill.style.width = (index / (panels.length - 1) * 100) + '%';  // la cuerda roja llega hasta la página actual
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === panels.length - 1;
-    body.classList.toggle('on-red', pager && p.id === 'seguridad');     // cabecera adaptada a la página roja
+    body.classList.toggle('on-red', p.id === 'seguridad');     // cabecera adaptada a la página roja
     if (pager) history.replaceState(null, '', index ? '#' + p.id : location.pathname + location.search);
   }
 
@@ -134,14 +150,14 @@
   /* ---------- Móvil: marcar cada sección cuando aparece al hacer scroll ---------- */
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!pager && en.isIntersecting) { index = panels.indexOf(en.target); render(); }
-  }), { threshold: 0.35 });
+  }), { threshold: 0.6 });
   panels.forEach(p => io.observe(p));
 
   /* ---------- Modo según el tamaño de pantalla ---------- */
   function setMode() {
     pager = !mobileMQ.matches;
     body.classList.toggle('pager', pager);          // el CSS y las secciones miran esta clase
-    if (!pager) { track.style.transform = ''; body.classList.remove('on-red'); }
+    if (!pager) track.style.transform = '';
     else go(index, true);
   }
   mobileMQ.addEventListener('change', setMode);
