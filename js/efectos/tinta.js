@@ -17,13 +17,13 @@ function inkWord(big, BASE, INK) {
   const title = big.closest('.hero-title') || big.parentElement;
   if (getComputedStyle(title).position === 'static') title.style.position = 'relative';
   const WORD = big.textContent.trim();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const cv = document.createElement('canvas');
   const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
   if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return;
   const mc = document.createElement('canvas'), m2 = mc.getContext('2d');
-  if (!('fontStretch' in m2)) return;
+  // Safari no sabe ensanchar la letra en un canvas (fontStretch): ahí se dibuja normal y se estira a lo ancho
+  const canStretch = 'fontStretch' in m2;
   cv.className = 'ink-canvas';
   cv.setAttribute('aria-hidden', 'true');
 
@@ -156,10 +156,10 @@ function inkWord(big, BASE, INK) {
     mc.width = dw; mc.height = dh;
     m2.setTransform(dpr, 0, 0, dpr, 0, 0);
     m2.font = `${cs.fontWeight} ${fsz}px ${cs.fontFamily}`;
-    m2.fontStretch = 'expanded';
+    if (canStretch) m2.fontStretch = 'expanded';
     if ('letterSpacing' in m2) m2.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
     const sx = br.width / m2.measureText(WORD).width;
-    ok = m2.fontStretch === 'expanded' && sx > .9 && sx < 1.1;
+    ok = canStretch ? m2.fontStretch === 'expanded' && sx > .9 && sx < 1.1 : sx > .9 && sx < 1.7;
     big.classList.toggle('ink-on', ok);
     if (!ok) { cv.style.display = 'none'; return; }
     cv.style.display = '';
@@ -262,7 +262,7 @@ function inkWord(big, BASE, INK) {
       at: k => { const [x, y] = path(k); return [x0 + (flip ? span - x : x), y]; } };
   }
   function idle(t) {
-    if (reduced || TOUCH) return;
+    if (TOUCH) return;
     if (!nextSweep) nextSweep = t + 1200;
     if (!auto && t > nextSweep && t - userAt > 1200) newSweep(t);
     if (auto) {

@@ -191,6 +191,10 @@
 /* en escritorio (modo páginas) no hay marcador de móvil */
 body.pager .m-dots { display: none; }
 
+/* "Reducir movimiento" activado en el ordenador/móvil: se suaviza, no se apaga.
+   Fuera el rebote, el zoom y el humo del fondo; la tinta, el 3D, la línea del tiempo
+   y los créditos siguen, que son movimientos lentos y pequeños. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  :root { --bungy: cubic-bezier(.25, .8, .3, 1); }   /* mismo camino, sin pasarse ni rebotar */
+  .hero-bg, .smoke, .hero::after { animation: none !important; }
 }

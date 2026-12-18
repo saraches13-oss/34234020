@@ -14,7 +14,7 @@
   addEventListener('bs:page', e => {
     if (e.detail !== 'ingenieria' || done) return;
     done = true;
-    const dur = reduced ? 0 : 2200, t0 = performance.now() + 300;
+    const dur = reduced ? 1200 : 2200, t0 = performance.now() + 300;
     fill.style.transitionDelay = '.3s';
     fill.style.strokeDashoffset = 0;                       // el arco se llena (transición en el CSS)
     (function step(t) {

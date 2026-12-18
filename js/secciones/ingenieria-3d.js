@@ -48,8 +48,8 @@
   controls.enableZoom = false;
   controls.enablePan = false;
   controls.enableDamping = true;
-  controls.autoRotate = !reduced;
-  controls.autoRotateSpeed = 0.55;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = reduced ? 0.3 : 0.55;   // con "reducir movimiento": gira más despacio y sin vaivenes
   controls.minPolarAngle = Math.PI * 0.26;
   controls.maxPolarAngle = Math.PI * 0.47;
   // En pantallas táctiles el dedo es para hacer scroll: la máquina solo gira sola

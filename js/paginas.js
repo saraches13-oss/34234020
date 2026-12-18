@@ -24,8 +24,8 @@
   // = páginas en vertical. (Los móviles en vertical no: la web se gira, ver css/19-movil-girado.css)
   const mobileMQ = matchMedia('(orientation: portrait) and (min-width: 601px) and (max-width: 1100px), (pointer: fine) and (max-width: 600px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DURATION = reduced ? 0 : 950;   // ms que tarda en pasar de página
-  const LOCK = reduced ? 150 : 700;     // ms sin aceptar otro gesto
+  const DURATION = reduced ? 600 : 950;   // ms que tarda en pasar de página
+  const LOCK = reduced ? 450 : 700;     // ms sin aceptar otro gesto
 
   let index = 0, locked = false, pager = false;
 

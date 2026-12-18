@@ -16,7 +16,7 @@
   const DELAY = 600, DURATION = 1800;
 
   addEventListener('bs:page', e => {
-    if (e.detail !== 'empresa' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (e.detail !== 'empresa') return;
     // reinicia la animación de la línea (quitar y volver a poner la clase)
     timeline.classList.remove('tl-run'); void timeline.offsetWidth; timeline.classList.add('tl-run');
     const t0 = performance.now() + DELAY;
