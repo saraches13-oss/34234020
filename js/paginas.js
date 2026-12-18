@@ -20,9 +20,9 @@
   const prevBtn = document.getElementById('prev');
   const nextBtn = document.getElementById('next');
 
-  // misma condición que en css/90-movil.css: ventana estrecha de ordenador = páginas en vertical.
-  // (Los móviles y tablets nunca: en vertical la web se gira, ver css/19-movil-girado.css)
-  const mobileMQ = matchMedia('(pointer: fine) and (orientation: portrait) and (max-width: 1100px), (pointer: fine) and (max-width: 600px)');
+  // misma condición que en css/90-movil.css: tablet en vertical o ventana de ordenador estrecha
+  // = páginas en vertical. (Los móviles en vertical no: la web se gira, ver css/19-movil-girado.css)
+  const mobileMQ = matchMedia('(orientation: portrait) and (min-width: 601px) and (max-width: 1100px), (pointer: fine) and (max-width: 600px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DURATION = reduced ? 0 : 950;   // ms que tarda en pasar de página
   const LOCK = reduced ? 150 : 700;     // ms sin aceptar otro gesto
@@ -132,7 +132,7 @@
   // Deslizar con el dedo (móviles y tablets)
   // Si el móvil está en vertical la web está girada 90°: el gesto se gira igual para que
   // "deslizar hacia la izquierda" sea siempre hacia la izquierda de lo que se ve.
-  const rotatedMQ = matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 1100px)');
+  const rotatedMQ = matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px)');
   let tx = 0, ty = 0;
   viewport.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   viewport.addEventListener('touchend', e => {

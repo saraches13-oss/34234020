@@ -6,23 +6,37 @@
 <title>Bungy System — Ingeniería de altura</title>
 <meta name="description" content="Bungy System S.L. — Rigging, estructuras, efectos especiales aéreos, espectáculos y actividades de altura. Desde 1993. Alpedrete, Madrid.">
 <meta name="theme-color" content="#0a0a0a">
+<!-- Icono de la pestaña y del móvil -->
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes…).
+     Las direcciones tienen que ser completas: CAMBIARLAS al dominio definitivo al publicar. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Bungy System — Ingeniería de altura">
+<meta property="og:description" content="Rigging, efectos especiales aéreos, espectáculos y actividades de altura. Desde 1993.">
+<meta property="og:url" content="https://saraches13-oss.github.io/34234020/">
+<meta property="og:image" content="https://saraches13-oss.github.io/34234020/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Versión de revisión: que no salga en buscadores. QUITAR esta línea (y robots.txt) al publicar la web definitiva -->
 <meta name="robots" content="noindex, nofollow">
 <!-- Estilos: el orden importa (el de móvil va el último) -->
-<link rel="stylesheet" href="css/00-fuentes.css?v=2026121804">
-<link rel="stylesheet" href="css/01-base.css?v=2026121804">
-<link rel="stylesheet" href="css/02-cabecera-y-menu.css?v=2026121804">
-<link rel="stylesheet" href="css/03-paginas.css?v=2026121804">
-<link rel="stylesheet" href="css/10-inicio.css?v=2026121804">
-<link rel="stylesheet" href="css/11-empresa.css?v=2026121804">
-<link rel="stylesheet" href="css/12-ingenieria.css?v=2026121804">
-<link rel="stylesheet" href="css/13-servicios.css?v=2026121804">
-<link rel="stylesheet" href="css/14-seguridad.css?v=2026121804">
-<link rel="stylesheet" href="css/15-material.css?v=2026121804">
-<link rel="stylesheet" href="css/16-clientes.css?v=2026121804">
-<link rel="stylesheet" href="css/17-contacto.css?v=2026121804">
-<link rel="stylesheet" href="css/19-movil-girado.css?v=2026121804">
-<link rel="stylesheet" href="css/90-movil.css?v=2026121804">
+<link rel="stylesheet" href="css/00-fuentes.css?v=2026121805">
+<link rel="stylesheet" href="css/01-base.css?v=2026121805">
+<link rel="stylesheet" href="css/02-cabecera-y-menu.css?v=2026121805">
+<link rel="stylesheet" href="css/03-paginas.css?v=2026121805">
+<link rel="stylesheet" href="css/10-inicio.css?v=2026121805">
+<link rel="stylesheet" href="css/11-empresa.css?v=2026121805">
+<link rel="stylesheet" href="css/12-ingenieria.css?v=2026121805">
+<link rel="stylesheet" href="css/13-servicios.css?v=2026121805">
+<link rel="stylesheet" href="css/14-seguridad.css?v=2026121805">
+<link rel="stylesheet" href="css/15-material.css?v=2026121805">
+<link rel="stylesheet" href="css/16-clientes.css?v=2026121805">
+<link rel="stylesheet" href="css/17-contacto.css?v=2026121805">
+<link rel="stylesheet" href="css/19-movil-girado.css?v=2026121805">
+<link rel="stylesheet" href="css/90-movil.css?v=2026121805">
 </head>
 <body>
 
@@ -32,6 +46,8 @@
     <span class="brand-dot" aria-hidden="true"></span>
     <span class="brand-word"><b>BUNGY</b>SYSTEM</span>
   </a>
+  <!-- pantalla completa: solo aparece en móviles/tablets que lo permiten (js/pantalla-completa.js) -->
+  <button type="button" class="c-btn hud-full" id="full" aria-label="Pantalla completa" title="Pantalla completa" hidden><svg aria-hidden="true"><use href="#i-full"/></svg><svg aria-hidden="true"><use href="#i-full-exit"/></svg></button>
   <a href="#contacto" class="btn btn-red hud-contact" data-goto="contacto">Contacto</a>
 </header>
 
@@ -51,6 +67,9 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4.3-2 1.4a11.5 11.5 0 0 0 6.1 6.1l1.4-2 4.3 1.5v2.6a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.2 8.2 0 1 1 8.2 18.9z"/><path d="M9.2 8.3c-.3 2.9 3 6.6 6.4 6.6l.9-1.5-1.8-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-1.8z"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-full-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></symbol>
   </defs>
 </svg>
@@ -347,6 +366,7 @@
           <button type="button" class="ct-giant ct-tel" data-copy="+34 616 43 97 83" aria-label="616 43 97 83, copiar">616 43 97 83</button>
           <span class="c-actions">
             <a class="c-btn" href="tel:+34616439783" aria-label="Llamar" title="Llamar"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+            <a class="c-btn" href="https://wa.me/34616439783" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
             <button type="button" class="c-btn" data-copy="+34 616 43 97 83" aria-label="Copiar teléfono" title="Copiar"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>
           </span>
         </div>
@@ -357,6 +377,7 @@
           <button type="button" class="ct-giant ct-tel" data-copy="+34 616 43 97 85" aria-label="616 43 97 85, copiar">616 43 97 85</button>
           <span class="c-actions">
             <a class="c-btn" href="tel:+34616439785" aria-label="Llamar" title="Llamar"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+            <a class="c-btn" href="https://wa.me/34616439785" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
             <button type="button" class="c-btn" data-copy="+34 616 43 97 85" aria-label="Copiar teléfono" title="Copiar"><svg aria-hidden="true"><use href="#i-copy"/></svg><svg aria-hidden="true"><use href="#i-check"/></svg></button>
           </span>
         </div>
@@ -391,17 +412,18 @@
   })();
 </script>
 <!-- Scripts. Las secciones van antes que paginas.js, que es quien las avisa al cambiar de página -->
-<script src="js/medidas.js?v=2026121804"></script>
-<script src="js/efectos/grano.js?v=2026121804"></script>
-<script src="js/secciones/empresa.js?v=2026121804"></script>
-<script src="js/secciones/ingenieria.js?v=2026121804"></script>
-<script src="js/secciones/servicios.js?v=2026121804"></script>
-<script src="js/secciones/seguridad.js?v=2026121804"></script>
-<script src="js/secciones/material.js?v=2026121804"></script>
-<script src="js/secciones/clientes.js?v=2026121804"></script>
-<script src="js/secciones/contacto.js?v=2026121804"></script>
-<script src="js/paginas.js?v=2026121804"></script>
-<script src="js/secciones/ingenieria-3d.js?v=2026121804"></script>
-<script src="js/efectos/tinta.js?v=2026121804"></script>
+<script src="js/medidas.js?v=2026121805"></script>
+<script src="js/efectos/grano.js?v=2026121805"></script>
+<script src="js/secciones/empresa.js?v=2026121805"></script>
+<script src="js/secciones/ingenieria.js?v=2026121805"></script>
+<script src="js/secciones/servicios.js?v=2026121805"></script>
+<script src="js/secciones/seguridad.js?v=2026121805"></script>
+<script src="js/secciones/material.js?v=2026121805"></script>
+<script src="js/secciones/clientes.js?v=2026121805"></script>
+<script src="js/secciones/contacto.js?v=2026121805"></script>
+<script src="js/paginas.js?v=2026121805"></script>
+<script src="js/pantalla-completa.js?v=2026121805"></script>
+<script src="js/secciones/ingenieria-3d.js?v=2026121805"></script>
+<script src="js/efectos/tinta.js?v=2026121805"></script>
 </body>
 </html>

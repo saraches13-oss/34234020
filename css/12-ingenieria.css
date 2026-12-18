@@ -19,7 +19,7 @@
 .bp-3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .has-3d .bp-svg { display: none; }
 .bp-tag, .bp-hint { position: absolute; z-index: 2; pointer-events: none; color: var(--grey); bottom: calc(var(--bot) + var(--u) * 1); }
-.bp-tag { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.bp-tag { left: 50%; transform: translateX(-50%); white-space: nowrap; top: calc(var(--top) + var(--u) * 1); bottom: auto; }   /* arriba: abajo se juntaba con la cuerda */
 .bp-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--red); vertical-align: 1px; }
 .bp-hint { left: 50%; transform: translateX(-50%); bottom: calc(var(--bot) - var(--u) * 2.2); opacity: 0; transition: opacity .6s .8s; }
 .has-3d .bp-hint { opacity: .7; }

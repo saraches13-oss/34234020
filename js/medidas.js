@@ -8,7 +8,7 @@
    Úsalas en vez de getBoundingClientRect() / e.clientX en los scripts de la web.
    ========================================================= */
 (() => {
-  const girado = matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 1100px)');
+  const girado = matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px)');
   const anchoPantalla = () => document.documentElement.clientWidth;
 
   window.medir = el => {

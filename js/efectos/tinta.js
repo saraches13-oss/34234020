@@ -353,7 +353,7 @@ function inkWord(big, BASE, INK) {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   // misma condición de móvil que css/90-movil.css: en vertical el correo es pequeño y va sin tinta.
   // Si luego giran el móvil a horizontal, la tinta del correo se pone en ese momento.
-  const small = matchMedia('(pointer: fine) and (orientation: portrait) and (max-width: 1100px), (pointer: fine) and (max-width: 600px)');
+  const small = matchMedia('(orientation: portrait) and (min-width: 601px) and (max-width: 1100px), (pointer: fine) and (max-width: 600px)');
   const hb = document.querySelector('.hero-big');
   if (hb) inkWord(hb, rgb('#ffffff'), rgb('#e30613'));
   let inked = false;

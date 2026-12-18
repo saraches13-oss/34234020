@@ -15,6 +15,7 @@ Web estática: HTML, CSS y JavaScript, sin instalar nada ni compilar.
 | `legal.html` | Aviso legal, privacidad y cookies |
 | `css/` | El diseño: un archivo por sección, numerados por orden de carga |
 | `js/paginas.js` | El pase de páginas y la cuerda de navegación de abajo |
+| `js/pantalla-completa.js` | Botón de pantalla completa de la cabecera (solo móviles/tablets que lo permiten) |
 | `js/medidas.js` | `medir()` y `punto()`: posiciones correctas aunque la web esté girada (úsalas en vez de `getBoundingClientRect`) |
 | `js/secciones/` | Lo que se mueve en cada sección: un archivo por sección |
 | `js/efectos/` | `tinta.js` (tinta roja de BUNGY y del correo) y `grano.js` (grano del fondo) |
@@ -77,6 +78,8 @@ Web estática: HTML, CSS y JavaScript, sin instalar nada ni compilar.
 Esta es una versión de revisión, oculta a los buscadores. Al publicarla de verdad:
 - Borra `robots.txt`.
 - Quita la línea `<meta name="robots" …>` de `index.html`.
+- En `index.html`, cambia las direcciones `og:url` y `og:image` al dominio nuevo (son la vista previa al compartir el enlace).
+- Si cambia la portada, rehaz `img/compartir.jpg` (captura de 1200 × 630 de la portada, sin la cuerda).
 
 ## Pendiente con el cliente
 
@@ -88,6 +91,7 @@ Esta es una versión de revisión, oculta a los buscadores. Al publicarla de ver
   - Salen de su web antigua, con tildes y erratas corregidas.
   - Son nuestros "Material" y "100 % máquinas propias".
   - Si tienen certificaciones (EN, ISO…), se pueden añadir en Seguridad.
+- **WhatsApp:** hay botón en los dos teléfonos. Confirmar qué números tienen WhatsApp y quitar el que no.
 - **3D de Ingeniería:** es un modelo genérico, no su máquina real. Confirmar que se puede enseñar así.
 - **Datos de ingeniería:** ahora solo están los de su web (motores de 100 a 1.000 kg y truss de 40 y 52 cm). Pedir cargas máximas, número de máquinas, etc.
 - **Clientes:**

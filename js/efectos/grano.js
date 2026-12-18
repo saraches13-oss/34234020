@@ -12,6 +12,7 @@
 (() => {
   const PAGES = ['empresa', 'ingenieria', 'servicios', 'material', 'clientes', 'contacto'];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(pointer: coarse)').matches) return;   // en móvil/tablet se queda el grano fijo del CSS: menos batería
   const cv = document.createElement('canvas');
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
   if (!gl) return;

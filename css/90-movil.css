@@ -9,7 +9,7 @@
    Al final: si el usuario pide "menos movimiento", se quitan las animaciones.
    ========================================================= */
 
-@media (pointer: fine) and (orientation: portrait) and (max-width: 1100px), (pointer: fine) and (max-width: 600px) {
+@media (orientation: portrait) and (min-width: 601px) and (max-width: 1100px), (pointer: fine) and (max-width: 600px) {
   /* ---------- General ---------- */
   :root { --u: 1vw; --hud-h: 58px; --pad: 22px; }
   html { scroll-snap-type: y mandatory; }
@@ -74,7 +74,7 @@
   .ingenieria { gap: 10px; }
   .classified { margin-top: 12px !important; }
   .blueprint { flex: 1 1 0; height: auto; width: auto; margin: 0 calc(var(--pad) * -1); min-height: 120px; }
-  .bp-tag { bottom: 2px; white-space: normal; text-align: center; width: 90%; }
+  .bp-tag { top: 4px; bottom: auto; white-space: normal; text-align: center; width: 90%; }
   .bp-hint { display: none; }
   .specs { display: grid; grid-template-columns: 34% 1fr; gap: 14px; align-items: center; }
   .gauge { width: 100%; }
@@ -175,7 +175,7 @@
   .ing-intro p { font-size: 12px; line-height: 1.4; }
   .ingenieria .classified { display: none; }
   .ingenieria .specs { gap: 6px; align-self: center; }
-  .ingenieria .gauge { width: 62%; margin: 0 auto; }
+  .ingenieria .gauge { width: 80%; margin: 0 auto; }
   .g-read b { font-size: 15px; }
   .spec-list > div { padding: 4px 0; }
   .spec-list dt { font-size: 9px; }

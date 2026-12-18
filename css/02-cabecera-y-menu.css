@@ -27,6 +27,12 @@
 .brand-word b { color: var(--red); font-weight: 700; }
 
 .hud-contact { display: none; } /* en escritorio el contacto vive en la cuerda */
+/* botón de pantalla completa (móviles/tablets): a la derecha; muestra un icono u otro según el estado */
+.hud-full { margin-left: auto; width: 40px; }
+.hud-full[hidden] { display: none; }
+.hud-full.on svg:first-child { display: none; }
+.hud-full.on svg + svg { display: block; }
+.on-red .hud-full { color: var(--black); filter: none; }
 
 /* =========================================================
    CUERDA DE NAVEGACIÓN (pie)
