@@ -16,7 +16,7 @@
 .hero-title { line-height: .82; }
 .hero-big {
   display: block; font-stretch: 125%; font-weight: 900;
-  font-size: min(calc(var(--u) * 26), 15vw); letter-spacing: .03em; color: #fff;
+  font-size: min(calc(var(--u) * 26), calc(var(--vw) * 15)); letter-spacing: .03em; color: #fff;
   margin-left: -.04em; width: fit-content;
 }
 /* Tinta interactiva (js/efectos/tinta.js): un canvas pinta la palabra encima; el texto real queda para lectores y buscadores */

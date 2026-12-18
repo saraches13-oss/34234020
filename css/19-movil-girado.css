@@ -1,0 +1,22 @@
+/* =========================================================
+   MÓVIL Y TABLET EN VERTICAL: LA WEB SE DIBUJA GIRADA
+   La web está pensada en horizontal. Una página web no puede impedir que
+   el móvil gire, así que, si el móvil está en vertical, giramos la web
+   90°: al coger el móvil de lado se ve en horizontal, tenga o no
+   activado el giro automático (girándolo hacia la izquierda, como para ver un vídeo). Si el móvil sí gira, esto deja de aplicarse
+   solo y se ve la web normal en horizontal.
+   - Se intercambian --vw y --vh (definidos en css/01-base.css).
+   - El gesto de deslizar se gira igual en js/paginas.js.
+   ========================================================= */
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 1100px) {
+  :root { --vw: 1vh; --vh: 1vw; }
+  @supports (height: 1dvh) { :root { --vw: 1dvh; } }   /* alto real, sin la barra del navegador */
+
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  body {
+    position: fixed; top: 0; left: calc(var(--vh) * 100);
+    width: calc(var(--vw) * 100); height: calc(var(--vh) * 100); margin: 0;
+    transform-origin: 0 0; transform: rotate(90deg);
+    touch-action: none;   /* los gestos los gestiona js/paginas.js (pasar página) */
+  }
+}

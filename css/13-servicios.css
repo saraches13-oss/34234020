@@ -32,7 +32,7 @@
    justo al llegar a la última letra. (El texto va girado 180°: en este elemento
    "top" es la parte de abajo de la franja y "to bottom" sube hacia arriba.) */
 .strip-v::before {
-  content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw;
+  content: ""; position: absolute; z-index: -1; left: calc(var(--vw) * -50); right: calc(var(--vw) * -50);
   top: calc(var(--u) * -3 - 2px); bottom: calc(var(--u) * -1);
   background:
     linear-gradient(to bottom, rgba(227,6,19,.42), rgba(227,6,19,.1) calc(100% - var(--u) * 10), transparent),   /* rojo que sube y se apaga */

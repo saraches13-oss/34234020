@@ -24,7 +24,7 @@
   roll.append(copy);
 
   // velocidad constante (píxeles por segundo), sea cual sea la pantalla
-  const SPEED = () => Math.max(18, innerHeight * .028);
+  const SPEED = () => Math.max(18, Math.min(innerHeight, document.getElementById('viewport').clientHeight) * .028);
   const setDuration = () => roll.style.setProperty('--dur', (roll.scrollHeight / 2 / SPEED()).toFixed(1) + 's');
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(setDuration);
   addEventListener('resize', setDuration);

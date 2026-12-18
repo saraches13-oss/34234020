@@ -3,7 +3,7 @@
    Años de experiencia y la cronología con su línea roja animada.
    ========================================================= */
 
-.empresa { --panel-bg: var(--ink); --sx: 78%; --sy: 22%; padding-left: calc(36vw + var(--pad)); }
+.empresa { --panel-bg: var(--ink); --sx: 78%; --sy: 22%; padding-left: calc(var(--vw) * 36 + var(--pad)); }
 .empresa-body { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4); }
 .empresa-years { display: flex; align-items: flex-end; gap: calc(var(--u) * 3); }
 .years-num { font: 900 calc(var(--u) * 17)/.78 var(--font); font-stretch: 125%; color: transparent; -webkit-text-stroke: 2px var(--red); }

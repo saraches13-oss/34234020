@@ -10,12 +10,12 @@
   const path = rope.querySelector('path');
 
   function draw() {
-    const wrap = rope.parentElement.getBoundingClientRect();
+    const wrap = medir(rope.parentElement);   // medir(): js/medidas.js
     if (!wrap.width) return;
-    const edge = rope.closest('.panel').getBoundingClientRect().left - wrap.left;   // borde izquierdo de la página
+    const edge = medir(rope.closest('.panel')).left - wrap.left;   // borde izquierdo de la página
     // centro de cada mosquetón (el ::before de cada paso)
     const pts = [...rope.parentElement.querySelectorAll('.steps li')].map(li => {
-      const r = li.getBoundingClientRect(), k = getComputedStyle(li, '::before');
+      const r = medir(li), k = getComputedStyle(li, '::before');
       return [r.left - wrap.left + parseFloat(k.left) + parseFloat(k.width) / 2,
               r.top - wrap.top + parseFloat(k.top) + parseFloat(k.height) / 2];
     });

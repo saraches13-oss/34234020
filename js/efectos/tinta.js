@@ -141,7 +141,7 @@ function inkWord(big, BASE, INK) {
     const cs = getComputedStyle(big);
     fsz = parseFloat(cs.fontSize);
     pad = Math.round(fsz * .12);
-    const tr = title.getBoundingClientRect(), br = big.getBoundingClientRect(), bl = base.getBoundingClientRect();
+    const tr = medir(title), br = medir(big), bl = medir(base);   // medir(): js/medidas.js
     const nW = Math.ceil(br.width + pad * 2), nH = Math.ceil(br.height + pad * 2);
     cv.style.left = (br.left - tr.left - pad) + 'px';
     cv.style.top = (br.top - tr.top - pad) + 'px';
@@ -225,8 +225,8 @@ function inkWord(big, BASE, INK) {
   function push(x, y, dx, dy, f = 55) { pushes.push({ x, y, dx, dy, f }); }
   addEventListener('pointermove', e => {
     if (!ok || !visible) return;
-    const r = cv.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const r = medir(cv), p = punto(e.clientX, e.clientY);
+    const x = p.x - r.left, y = p.y - r.top;
     if (x < -30 || y < -30 || x > r.width + 30 || y > r.height + 30) { lastP = null; return; }
     if (lastP) push(x, y, x - lastP.x, y - lastP.y);
     lastP = { x, y }; userAt = now(); wake();
@@ -353,7 +353,7 @@ function inkWord(big, BASE, INK) {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   // misma condición de móvil que css/90-movil.css: en vertical el correo es pequeño y va sin tinta.
   // Si luego giran el móvil a horizontal, la tinta del correo se pone en ese momento.
-  const small = matchMedia('(orientation: portrait) and (max-width: 1100px), (max-width: 600px)');
+  const small = matchMedia('(pointer: fine) and (orientation: portrait) and (max-width: 1100px), (pointer: fine) and (max-width: 600px)');
   const hb = document.querySelector('.hero-big');
   if (hb) inkWord(hb, rgb('#ffffff'), rgb('#e30613'));
   let inked = false;

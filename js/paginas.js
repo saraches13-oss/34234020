@@ -20,8 +20,9 @@
   const prevBtn = document.getElementById('prev');
   const nextBtn = document.getElementById('next');
 
-  // misma condición que en css/90-movil.css
-  const mobileMQ = matchMedia('(orientation: portrait) and (max-width: 1100px), (max-width: 600px)');
+  // misma condición que en css/90-movil.css: ventana estrecha de ordenador = páginas en vertical.
+  // (Los móviles y tablets nunca: en vertical la web se gira, ver css/19-movil-girado.css)
+  const mobileMQ = matchMedia('(pointer: fine) and (orientation: portrait) and (max-width: 1100px), (pointer: fine) and (max-width: 600px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DURATION = reduced ? 0 : 950;   // ms que tarda en pasar de página
   const LOCK = reduced ? 150 : 700;     // ms sin aceptar otro gesto
@@ -61,7 +62,7 @@
     i = Math.max(0, Math.min(panels.length - 1, i));
     if (pager) {
       track.style.transition = instant || !DURATION ? 'none' : `transform ${DURATION}ms var(--bungy)`;
-      track.style.transform = `translate3d(${-i * 100}vw,0,0)`;
+      track.style.transform = `translate3d(calc(var(--vw) * ${-i * 100}),0,0)`;
       viewport.scrollLeft = 0;
       locked = true;
       setTimeout(() => { locked = false; }, instant ? 0 : LOCK);
@@ -128,12 +129,16 @@
     else if (e.key === 'End') { e.preventDefault(); go(panels.length - 1); }
   });
 
-  // Deslizar con el dedo (tablets en horizontal)
+  // Deslizar con el dedo (móviles y tablets)
+  // Si el móvil está en vertical la web está girada 90°: el gesto se gira igual para que
+  // "deslizar hacia la izquierda" sea siempre hacia la izquierda de lo que se ve.
+  const rotatedMQ = matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 1100px)');
   let tx = 0, ty = 0;
   viewport.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   viewport.addEventListener('touchend', e => {
     if (!pager || locked) return;
-    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    let dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (rotatedMQ.matches) [dx, dy] = [dy, -dx];
     const d = Math.abs(dx) > Math.abs(dy) ? -dx : -dy;
     if (Math.abs(d) > 50) go(index + Math.sign(d));
   }, { passive: true });

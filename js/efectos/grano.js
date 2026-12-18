@@ -55,7 +55,7 @@
 
   let W = 0, H = 0;
   function resize() {
-    const r = cv.getBoundingClientRect();
+    const r = medir(cv);   // medir(): js/medidas.js
     if (!r.width) return;
     W = cv.width = Math.round(r.width); H = cv.height = Math.round(r.height);   // 1 grano = 1 píxel CSS
     gl.viewport(0, 0, W, H);
@@ -65,8 +65,8 @@
   let tx = -1e4, ty = -1e4, mx = -1e4, my = -1e4, want = 0, energy = 0;
   addEventListener('pointermove', e => {
     if (!on) return;
-    const r = cv.getBoundingClientRect();
-    tx = e.clientX - r.left; ty = e.clientY - r.top;
+    const r = medir(cv), p = punto(e.clientX, e.clientY);
+    tx = p.x - r.left; ty = p.y - r.top;
     if (mx < -1e3) { mx = tx; my = ty; }
     want = 1;
   }, { passive: true });

@@ -3,8 +3,8 @@
    Los pasos de seguridad unidos por una cuerda.
    ========================================================= */
 
-.seguridad { background: var(--red-photo); color: #fff; padding-right: calc(34vw + var(--pad)); }
-.seguridad .side-img { width: 34vw; }
+.seguridad { background: var(--red-photo); color: #fff; padding-right: calc(var(--vw) * 34 + var(--pad)); }
+.seguridad .side-img { width: calc(var(--vw) * 34); }
 .seguridad .idx { color: #fff; }
 .seguridad h2 { font-size: calc(var(--u) * 7.4); }
 .seguridad .steps h3 { font-size: 1.6em; }

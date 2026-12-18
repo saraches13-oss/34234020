@@ -15,6 +15,7 @@ Web estática: HTML, CSS y JavaScript, sin instalar nada ni compilar.
 | `legal.html` | Aviso legal, privacidad y cookies |
 | `css/` | El diseño: un archivo por sección, numerados por orden de carga |
 | `js/paginas.js` | El pase de páginas y la cuerda de navegación de abajo |
+| `js/medidas.js` | `medir()` y `punto()`: posiciones correctas aunque la web esté girada (úsalas en vez de `getBoundingClientRect`) |
 | `js/secciones/` | Lo que se mueve en cada sección: un archivo por sección |
 | `js/efectos/` | `tinta.js` (tinta roja de BUNGY y del correo) y `grano.js` (grano del fondo) |
 | `js/libs/` | Librería del 3D (Three.js). No se toca |
@@ -26,7 +27,7 @@ Web estática: HTML, CSS y JavaScript, sin instalar nada ni compilar.
 
 1. **Cada sección ocupa una pantalla.** Un gesto (rueda, flecha, deslizar o clic en la cuerda) pasa a la siguiente. Lo hace `js/paginas.js`.
 2. **Al llegar a una sección**, `paginas.js` lanza el aviso `bs:page`. Los archivos de `js/secciones/` lo escuchan para arrancar sus animaciones.
-3. **En móvil en vertical** sale un aviso para girarlo (`js/aviso-girar.js`, `css/18-aviso-girar.css`); en horizontal se ve la web de ordenador. Si siguen en vertical, cada sección ocupa una pantalla y el scroll encaja de una en una (puntos a la derecha). En cada página hay una pieza elástica (foto, 3D, carrusel…) que encoge para que todo quepa. Todo está en `css/90-movil.css`.
+3. **En móviles y tablets** se ve siempre la web horizontal. Si el móvil está en vertical, la web se dibuja girada 90° (`css/19-movil-girado.css`): se coge el móvil de lado y se ve bien aunque tenga bloqueado el giro automático. Por eso en el CSS se usa `var(--vw)` / `var(--vh)` en vez de `vw` / `vh`. Los ajustes de pantallas pequeñas están en `css/90-movil.css` (la versión vertical con puntos a la derecha solo sale ya en ventanas de ordenador muy estrechas).
 4. **Medidas:** todo se mide en `--u`, para que la página quepa entera en cualquier pantalla como una diapositiva. El diseño base es 1920 × 1080.
 
 ---
