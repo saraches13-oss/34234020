@@ -60,6 +60,7 @@ Web estática: HTML, CSS y JavaScript, sin instalar nada ni compilar.
 
 ## Para no romper nada
 
+- **Al publicar un cambio**, sube el número `?v=...` de los `<link>` y `<script>` de `index.html` y `legal.html`. Si no, los móviles siguen mostrando la versión vieja guardada durante un rato.
 - **No cambies el orden** de los `<link>` y `<script>` de `index.html`:
   - El CSS de móvil tiene que ir el último.
   - Las secciones tienen que cargarse antes que `paginas.js`.
