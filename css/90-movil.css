@@ -9,7 +9,7 @@
    Al final: si el usuario pide "menos movimiento", se quitan las animaciones.
    ========================================================= */
 
-@media (max-width: 900px), (orientation: portrait) and (max-width: 1100px) {
+@media (orientation: portrait) and (max-width: 1100px), (max-width: 600px) {
   /* ---------- General ---------- */
   :root { --u: 1vw; --hud-h: 58px; --pad: 22px; }
   html { scroll-snap-type: y mandatory; }
@@ -149,7 +149,7 @@
   .strip-n, .step-n, .mat p.mono, .cr-role, .c-label, .ct-foot, .ct-foot span, .ct-foot a, .head-p.mono { font-size: 11px !important; }
 }
 /* móviles bajitos (iPhone SE y similares): se aprieta lo que sobra para que todo quepa */
-@media (max-width: 900px) and (max-height: 760px) {
+@media (orientation: portrait) and (max-width: 900px) and (max-height: 760px) {
   .panel h2, .ing-intro h2, .serv-head h2, .seguridad h2, .mat-side h2, .cli-head h2 { font-size: 7.4vw; }
   .ing-intro p, .head-p { font-size: 13px; line-height: 1.42; }
   .ingenieria .classified, .bp-tag { display: none; }
@@ -161,6 +161,32 @@
   .ct-lead h2 { font-size: 9vw; }
   .contacto { gap: 12px; }
 }
+/* MÓVIL EN HORIZONTAL: se ve la web de ordenador (páginas de lado), con
+   todo un poco más compacto porque la pantalla es muy bajita. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --hud-h: 40px; --foot-h: 44px; }
+  body { font-size: 12px; }
+  .hud-top .brand-word { font-size: 11px; }
+  /* cuerda: solo se lee el nombre de la página actual y Contacto */
+  .cable button { height: 32px; }
+  .cable button::before { width: 10px; height: 16px; }
+  .cable button.current::before { width: 13px; height: 22px; }
+  .cable button:not(.current):not(.cta) span { opacity: 0; }
+  .ing-intro p { font-size: 12px; line-height: 1.4; }
+  .ingenieria .classified { display: none; }
+  .ingenieria .specs { gap: 6px; align-self: center; }
+  .ingenieria .gauge { width: 62%; margin: 0 auto; }
+  .g-read b { font-size: 17px; }
+  .spec-list > div { padding: 4px 0; }
+  .spec-list dt { font-size: 9px; }
+  .spec-list dd { font-size: 11px; line-height: 1.25; }
+  .steps p { font-size: 11.5px; line-height: 1.4; }
+  .timeline p { font-size: 11.5px; }
+}
+
+/* con el dedo la máquina 3D no se gira (el dedo es para pasar página): fuera el aviso de arrastrar */
+@media (pointer: coarse) { .bp-hint { display: none; } }
+
 @keyframes m-hint { 0%, 100% { opacity: .5; translate: 0 0; } 50% { opacity: 1; translate: 0 5px; } }
 /* en escritorio (modo páginas) no hay marcador de móvil */
 body.pager .m-dots { display: none; }

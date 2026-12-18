@@ -21,7 +21,7 @@
   const nextBtn = document.getElementById('next');
 
   // misma condición que en css/90-movil.css
-  const mobileMQ = matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1100px)');
+  const mobileMQ = matchMedia('(orientation: portrait) and (max-width: 1100px), (max-width: 600px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DURATION = reduced ? 0 : 950;   // ms que tarda en pasar de página
   const LOCK = reduced ? 150 : 700;     // ms sin aceptar otro gesto

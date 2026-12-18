@@ -351,12 +351,20 @@ function inkWord(big, BASE, INK) {
 }
 
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  // misma condición de móvil que css/90-movil.css: ahí el correo es pequeño y va sin tinta
-  const small = matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1100px)').matches;
+  // misma condición de móvil que css/90-movil.css: en vertical el correo es pequeño y va sin tinta.
+  // Si luego giran el móvil a horizontal, la tinta del correo se pone en ese momento.
+  const small = matchMedia('(orientation: portrait) and (max-width: 1100px), (max-width: 600px)');
   const hb = document.querySelector('.hero-big');
   if (hb) inkWord(hb, rgb('#ffffff'), rgb('#e30613'));
-  if (!small) document.querySelectorAll('[data-ink]').forEach(el => {
-    const [b, i] = el.dataset.ink.split(',').map(x => x.trim());
-    inkWord(el, rgb(b), rgb(i));
-  });
+  let inked = false;
+  const inkOthers = () => {
+    if (inked || small.matches) return;
+    inked = true;
+    document.querySelectorAll('[data-ink]').forEach(el => {
+      const [b, i] = el.dataset.ink.split(',').map(x => x.trim());
+      inkWord(el, rgb(b), rgb(i));
+    });
+  };
+  inkOthers();
+  small.addEventListener('change', inkOthers);
 })();
