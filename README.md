@@ -26,7 +26,7 @@ Web estática: HTML, CSS y JavaScript, sin instalar nada ni compilar.
 
 1. **Cada sección ocupa una pantalla.** Un gesto (rueda, flecha, deslizar o clic en la cuerda) pasa a la siguiente. Lo hace `js/paginas.js`.
 2. **Al llegar a una sección**, `paginas.js` lanza el aviso `bs:page`. Los archivos de `js/secciones/` lo escuchan para arrancar sus animaciones.
-3. **En móvil** no hay pase de páginas: se hace scroll normal. Todos los ajustes de móvil están en `css/90-movil.css`.
+3. **En móvil** cada sección ocupa una pantalla y el scroll encaja de una en una (puntos a la derecha). En cada página hay una pieza elástica (foto, 3D, carrusel…) que encoge para que todo quepa. Todo está en `css/90-movil.css`.
 4. **Medidas:** todo se mide en `--u`, para que la página quepa entera en cualquier pantalla como una diapositiva. El diseño base es 1920 × 1080.
 
 ---
